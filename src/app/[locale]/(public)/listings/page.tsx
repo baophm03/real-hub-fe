@@ -34,7 +34,6 @@ export default async function ListingsPage({ params, searchParams }: Props) {
   const provinceId = (sp.provinceId as string) ?? "";
   const districtId = (sp.districtId as string) ?? "";
   const wardId = (sp.wardId as string) ?? "";
-  const view = (sp.view as string) ?? "grid";
   const typesRaw = (sp.types as string) ?? "";
   const types = typesRaw ? typesRaw.split(",").filter(Boolean) : [];
   const minPrice = (sp.minPrice as string) ?? "";
@@ -43,6 +42,7 @@ export default async function ListingsPage({ params, searchParams }: Props) {
   const maxArea = (sp.maxArea as string) ?? "";
   const projectId = (sp.projectId as string) ?? "";
   const sort = (sp.sort as string) ?? "newest";
+  const page = Math.max(1, parseInt((sp.page as string) ?? "1", 10) || 1);
   const priceMultiplier = transactionType === "RENT" ? 1000000 : 1000000000;
   const currentPriceFrom = minPrice ? String(Number(minPrice) / priceMultiplier) : "";
   const currentPriceTo = maxPrice ? String(Number(maxPrice) / priceMultiplier) : "";
@@ -80,7 +80,7 @@ export default async function ListingsPage({ params, searchParams }: Props) {
             maxArea={maxArea}
             projectId={projectId}
             sort={sort}
-            view={view}
+            page={page}
           />
         </Suspense>
       </div>
