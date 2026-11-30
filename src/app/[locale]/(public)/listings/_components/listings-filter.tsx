@@ -148,6 +148,7 @@ export function ListingsFilter({
     params.delete("maxArea");
     params.delete("projectId");
     params.delete("sort");
+    params.delete("page");
 
     if (draftTransactionType !== "ALL") params.set("transactionType", draftTransactionType);
     if (draftSelectedZone) params.set("provinceId", draftSelectedZone);

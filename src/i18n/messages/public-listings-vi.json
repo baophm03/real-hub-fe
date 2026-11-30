@@ -17,8 +17,6 @@
   "region": "Khu vực",
   "allDistricts": "Tất cả quận/huyện",
   "allWards": "Tất cả phường/xã",
-  "gridView": "Lưới",
-  "mapView": "Bản đồ",
   "priceRange": "Mức giá {unit}",
   "priceUnitBillion": "(tỷ)",
   "priceUnitMillion": "(triệu)",
