@@ -17,8 +17,6 @@
   "region": "Region",
   "allDistricts": "All districts",
   "allWards": "All wards",
-  "gridView": "Grid",
-  "mapView": "Map",
   "priceRange": "Price Range {unit}",
   "priceUnitBillion": "(billion)",
   "priceUnitMillion": "(million)",

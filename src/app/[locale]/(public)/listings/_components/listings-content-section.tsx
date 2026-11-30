@@ -7,7 +7,7 @@ import type {
   Property,
 } from "@/lib/api/types/properties";
 import { ListingsToolbar } from "./listings-toolbar";
-import { ListingsMap } from "./listings-map";
+import { ListingsPagination } from "./listings-pagination";
 import { PropertyCard } from "@/components/shared/property-card";
 import { extractFirstImageUrlFromMedia } from "@/components/shared/property-utils";
 
@@ -59,8 +59,10 @@ interface ListingsContentSectionProps {
   maxArea: string;
   projectId: string;
   sort: string;
-  view: string;
+  page: number;
 }
+
+const PAGE_SIZE = 12;
 
 export async function ListingsContentSection({
   transactionType,
@@ -74,15 +76,18 @@ export async function ListingsContentSection({
   maxArea,
   projectId,
   sort,
-  view,
+  page,
 }: ListingsContentSectionProps) {
   const t = await getTranslations("public.listings");
   const apiParams: Record<string, string> = {
     verificationStatus: "VERIFIED",
     publicationStatus: "PUBLIC",
     include: "media",
-    limit: "100",
+    limit: String(PAGE_SIZE),
+    offset: String((page - 1) * PAGE_SIZE),
   };
+  if (types.length > 0) apiParams.propertyTypeCodes = types.join(",");
+  if (sort && sort !== "newest") apiParams.sort = sort;
   if (transactionType) apiParams.transactionType = transactionType;
   if (provinceId) apiParams.provinceId = provinceId;
   if (districtId) apiParams.districtId = districtId;
@@ -98,33 +103,11 @@ export async function ListingsContentSection({
     getApiFormSchemas({ entityType: "PROPERTY" } as any),
   ]);
 
-  const properties: Property[] =
-    ((propertiesRes as unknown as GetPropertiesResponse)?.data) || [];
+  const typedRes = propertiesRes as unknown as GetPropertiesResponse;
+  const result: Property[] = typedRes?.data || [];
+  const total = typedRes?.meta?.total ?? result.length;
+  const totalPages = Math.ceil(total / PAGE_SIZE);
   const schemas: any[] = ((schemaRes as any)?.data as any[]) || [];
-
-  // Filter + sort
-  let result = [...properties];
-  if (types.length > 0) {
-    result = result.filter(
-      (p) => p.propertyType && types.includes(p.propertyType.code),
-    );
-  }
-  switch (sort) {
-    case "price-asc":
-      result = result.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
-      break;
-    case "price-desc":
-      result = result.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
-      break;
-    case "area-desc":
-      result = result.sort((a, b) => (b.area || 0) - (a.area || 0));
-      break;
-    default:
-      result = result.sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      );
-      break;
-  }
 
   // Pre-compute maps
   const propertyImageMap = new Map<string, string | null>();
@@ -149,7 +132,7 @@ export async function ListingsContentSection({
 
   return (
     <div className="flex-1 flex flex-col gap-6 min-w-0 pt-0 lg:pt-8">
-      <ListingsToolbar currentSort={sort} resultCount={result.length} currentView={view} />
+      <ListingsToolbar currentSort={sort} resultCount={total} />
 
       {result.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
@@ -158,8 +141,6 @@ export async function ListingsContentSection({
             {t("clearAllFilters")}
           </Link>
         </div>
-      ) : view === "map" ? (
-        <ListingsMap properties={result} />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {result.map((property) => (
@@ -173,6 +154,8 @@ export async function ListingsContentSection({
           ))}
         </div>
       )}
+
+      <ListingsPagination page={page} totalPages={totalPages} />
     </div>
   );
 }
