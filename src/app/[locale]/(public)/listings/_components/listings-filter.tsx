@@ -181,10 +181,38 @@ export function ListingsFilter({
     return parts.length > 0 ? `${pathname}?${parts.join("&")}` : pathname;
   };
 
-  const applyFilters = () => {
-    setMobileOpen(false);
-    router.push(buildUrl());
-  };
+  const draftSignature = JSON.stringify([
+    draftTransactionType,
+    draftSelectedZone,
+    draftDistrictId,
+    draftWardId,
+    draftSelectedTypes.join(","),
+    draftPriceFrom,
+    draftPriceTo,
+    draftMinArea,
+    draftMaxArea,
+    draftProjectId,
+  ]);
+  const currentSignature = JSON.stringify([
+    currentTransactionType || "ALL",
+    currentProvinceId || "",
+    currentDistrictId || "",
+    currentWardId || "",
+    (currentTypes || []).join(","),
+    currentPriceFrom || "",
+    currentPriceTo || "",
+    currentMinArea || "",
+    currentMaxArea || "",
+    currentProjectId || "",
+  ]);
+
+  // Auto-apply: đẩy draft lên URL (debounce) mỗi khi người dùng đổi bộ lọc
+  useEffect(() => {
+    if (draftSignature === currentSignature) return;
+    const timer = setTimeout(() => router.push(buildUrl(), { scroll: false }), 350);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftSignature]);
 
   const submitSubscribe = async (email: string) => {
     const value = email.trim();
@@ -468,9 +496,6 @@ export function ListingsFilter({
           </div>
         </div>
 
-        <Button className="w-full bg-[#072707] hover:bg-[#072707]/90" size="lg" onClick={applyFilters}>
-          {t("apply")}
-        </Button>
       </div>
 
       {/* Notification Card */}
