@@ -1,6 +1,8 @@
 export function ListingsFilterSkeleton() {
   return (
-    <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+    <>
+    <div className="lg:hidden h-12 w-full animate-pulse rounded-xl border border-border bg-surface-muted" />
+    <div className="hidden lg:flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1 [scrollbar-width:thin]">
       <div className="bg-surface rounded-xl border border-border p-4 flex flex-col gap-4">
         <div className="h-6 w-40 animate-pulse rounded bg-surface-muted" />
         <div className="flex gap-2">
@@ -25,6 +27,7 @@ export function ListingsFilterSkeleton() {
         <div className="h-8 w-full mt-2 animate-pulse rounded-lg bg-primary-foreground/20" />
       </div>
     </div>
+    </>
   );
 }
 

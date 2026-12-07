@@ -42,7 +42,7 @@ export default async function ListingsPage({ params, searchParams }: Props) {
   const maxArea = (sp.maxArea as string) ?? "";
   const projectId = (sp.projectId as string) ?? "";
   const sort = (sp.sort as string) ?? "newest";
-  const page = Math.max(1, parseInt((sp.page as string) ?? "1", 10) || 1);
+  const search = ((sp.search as string) ?? "").trim();
   const priceMultiplier = transactionType === "RENT" ? 1000000 : 1000000000;
   const currentPriceFrom = minPrice ? String(Number(minPrice) / priceMultiplier) : "";
   const currentPriceTo = maxPrice ? String(Number(maxPrice) / priceMultiplier) : "";
@@ -80,7 +80,7 @@ export default async function ListingsPage({ params, searchParams }: Props) {
             maxArea={maxArea}
             projectId={projectId}
             sort={sort}
-            page={page}
+            search={search}
           />
         </Suspense>
       </div>
