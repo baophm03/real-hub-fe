@@ -7,8 +7,8 @@ import type {
   Property,
 } from "@/lib/api/types/properties";
 import { ListingsToolbar } from "./listings-toolbar";
-import { ListingsPagination } from "./listings-pagination";
-import { PropertyCard } from "@/components/shared/property-card";
+import { ListingsSearchBar } from "./listings-search-bar";
+import { ListingsInfiniteGrid } from "./listings-infinite-grid";
 import { extractFirstImageUrlFromMedia } from "@/components/shared/property-utils";
 
 function findFieldValue(
@@ -59,10 +59,10 @@ interface ListingsContentSectionProps {
   maxArea: string;
   projectId: string;
   sort: string;
-  page: number;
+  search: string;
 }
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 15;
 
 export async function ListingsContentSection({
   transactionType,
@@ -76,7 +76,7 @@ export async function ListingsContentSection({
   maxArea,
   projectId,
   sort,
-  page,
+  search,
 }: ListingsContentSectionProps) {
   const t = await getTranslations("public.listings");
   const apiParams: Record<string, string> = {
@@ -84,7 +84,7 @@ export async function ListingsContentSection({
     publicationStatus: "PUBLIC",
     include: "media",
     limit: String(PAGE_SIZE),
-    offset: String((page - 1) * PAGE_SIZE),
+    offset: "0",
   };
   if (types.length > 0) apiParams.propertyTypeCodes = types.join(",");
   if (sort && sort !== "newest") apiParams.sort = sort;
@@ -97,6 +97,7 @@ export async function ListingsContentSection({
   if (minArea) apiParams.minArea = minArea;
   if (maxArea) apiParams.maxArea = maxArea;
   if (projectId) apiParams.projectId = projectId;
+  if (search) apiParams.search = search;
 
   const [propertiesRes, schemaRes] = await Promise.all([
     getApiProperties(apiParams as any),
@@ -106,7 +107,7 @@ export async function ListingsContentSection({
   const typedRes = propertiesRes as unknown as GetPropertiesResponse;
   const result: Property[] = typedRes?.data || [];
   const total = typedRes?.meta?.total ?? result.length;
-  const totalPages = Math.ceil(total / PAGE_SIZE);
+  const { limit: _limit, offset: _offset, ...baseParams } = apiParams;
   const schemas: any[] = ((schemaRes as any)?.data as any[]) || [];
 
   // Pre-compute maps
@@ -131,8 +132,9 @@ export async function ListingsContentSection({
   }
 
   return (
-    <div className="flex-1 flex flex-col gap-6 min-w-0 pt-0 lg:pt-8">
+    <div className="flex-1 flex flex-col gap-5 min-w-0 pt-0 lg:pt-8">
       <ListingsToolbar currentSort={sort} resultCount={total} />
+      <ListingsSearchBar currentSearch={search} />
 
       {result.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
@@ -142,20 +144,17 @@ export async function ListingsContentSection({
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {result.map((property) => (
-            <PropertyCard
-              key={property.id}
-              property={property}
-              imageUrl={propertyImageMap.get(property.id) ?? null}
-              bedrooms={bedroomsMap.get(property.id)}
-              bathrooms={bathroomsMap.get(property.id)}
-            />
-          ))}
-        </div>
+        <ListingsInfiniteGrid
+          key={JSON.stringify(baseParams)}
+          initialItems={result}
+          initialImages={Object.fromEntries(propertyImageMap)}
+          initialBedrooms={Object.fromEntries(bedroomsMap)}
+          initialBathrooms={Object.fromEntries(bathroomsMap)}
+          total={total}
+          pageSize={PAGE_SIZE}
+          apiParams={baseParams}
+        />
       )}
-
-      <ListingsPagination page={page} totalPages={totalPages} />
     </div>
   );
 }
