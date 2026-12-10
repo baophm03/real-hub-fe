@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
@@ -8,14 +8,19 @@ import { useAuthStore } from "@/lib/stores/auth-store";
 import { useUserStore } from "@/lib/stores/user-store";
 import { HeaderDesktopNav, useNavLinks } from "./components/header-desktop-nav";
 import { HeaderMobileMenu } from "./components/header-mobile-menu";
-import { HeaderAuthDropdown } from "./components/header-auth-dropdown";
+import { HeaderAuthDropdown, HeaderGuestActions } from "./components/header-auth-dropdown";
 import { LanguageSwitcher } from "./components/language-switcher";
+import { cn } from "@/lib/utils";
+import brandStyles from "./brand-mark.module.css";
 
 export function PublicHeader() {
   const t = useTranslations("public");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const overHero = pathname === "/" && !scrolled && !mobileOpen;
 
   const navLinks = useNavLinks();
 
@@ -28,6 +33,30 @@ export function PublicHeader() {
 
   useEffect(() => {
     setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const updateScroll = () => setScrolled(window.scrollY > 24);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("pageshow", updateScroll);
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("pageshow", updateScroll);
+    };
   }, [pathname]);
 
   const isActive = (href: string) => {
@@ -46,52 +75,64 @@ export function PublicHeader() {
       .toUpperCase() ?? "U";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 bg-white">
-      <div className="border-b border-black/10 shadow-[0_4px_20px_-6px_rgba(0,0,0,0.15)]">
-        <div className="container mx-auto flex h-16 items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="group flex items-center gap-2.5">
-            <img
-              src="/logo.png"
-              alt="RealHub"
-              className="size-9 rounded-lg object-cover transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
-            />
-            <div className="flex flex-col leading-none">
-              <span className="font-serif text-lg font-semibold tracking-tight text-[#092909]">
-                RealHub
-              </span>
-              <span className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.2em] text-black/60">
-                {t("header.subtitle")}
-              </span>
-            </div>
-          </Link>
+    <header
+      data-over-hero={overHero}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && mobileOpen && !event.defaultPrevented) {
+          setMobileOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      className={cn(
+        "sticky top-0 z-40 shrink-0 border-b transition-[background-color,border-color,box-shadow,color] duration-300 ease-out motion-reduce:transition-none",
+        overHero
+          ? "border-transparent bg-transparent text-white"
+          : "border-[#e9ece7] bg-white text-[#163321] shadow-sm",
+      )}
+    >
+      <div className="mx-auto flex h-[calc(4rem-1px)] w-full max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
+        <Link
+          href="/"
+          className="flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-2.5"
+        >
+          <span aria-hidden="true" className={cn(brandStyles.mark, "h-8 sm:h-9")} />
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="font-serif text-lg leading-none font-semibold tracking-tight">
+              RealHub
+            </span>
+            <span className="text-[9px] leading-tight font-medium uppercase opacity-80 min-[360px]:tracking-[0.08em] sm:whitespace-nowrap sm:tracking-[0.2em]">
+              {t("header.subtitle")}
+            </span>
+          </span>
+        </Link>
 
-          <HeaderDesktopNav isActive={isActive} isListingsActive={isListingsActive} />
+        <HeaderDesktopNav
+          key={pathname}
+          isActive={isActive}
+          isListingsActive={isListingsActive}
+          navLinks={navLinks}
+        />
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <LanguageSwitcher />
 
-            {mounted && isAuthenticated ? (
-              !mobileOpen && <HeaderAuthDropdown initials={initials} />
-            ) : (
-              <Link
-                href="/login"
-                className="hidden md:flex rounded-lg bg-[#0D2D0D] px-4 py-2 text-[15px] font-medium text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0D2D0D]/80"
-              >
-                {t("header.joinNow")}
-              </Link>
-            )}
+          {mounted && isAuthenticated ? (
+            !mobileOpen && <HeaderAuthDropdown initials={initials} />
+          ) : (
+            <HeaderGuestActions overHero={overHero} />
+          )}
 
-            {/* Mobile Toggle */}
-            <button
-              className="flex size-10 items-center justify-center rounded-lg text-[#092909] transition-colors hover:bg-[#092909]/10 lg:hidden"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+          <button
+            ref={menuButton}
+            type="button"
+            className="flex size-10 items-center justify-center rounded-lg transition-colors hover:bg-current/10 focus-visible:outline-2 lg:hidden"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-controls="public-mobile-menu"
+            aria-label={t(mobileOpen ? "header.closeMenu" : "header.openMenu")}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
 

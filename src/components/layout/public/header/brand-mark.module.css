@@ -1,0 +1,27 @@
+.mark {
+  position: relative;
+  flex: none;
+  aspect-ratio: 506 / 697;
+}
+
+.mark::before,
+.mark::after {
+  position: absolute;
+  inset-block: 0;
+  width: 44%;
+  content: "";
+}
+
+.mark::before {
+  left: 0;
+  background-color: currentColor;
+  clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+  mask-image: radial-gradient(ellipse 36% 12% at 102% 58%, transparent 93%, #000 100%);
+}
+
+.mark::after {
+  right: 0;
+  background-color: #d4b98f;
+  clip-path: polygon(0 9.5%, 100% 27.5%, 100% 100%, 0 100%);
+  mask-image: radial-gradient(ellipse 36% 11% at -2% 62%, transparent 93%, #000 100%);
+}
