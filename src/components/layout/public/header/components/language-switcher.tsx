@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { Check, ChevronDown } from "lucide-react";
@@ -41,11 +41,13 @@ function FlagIcon({ locale, className }: { locale: string; className?: string })
 }
 
 export function LanguageSwitcher() {
+  const t = useTranslations("public.header");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -62,11 +64,20 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" onKeyDown={(event) => {
+      if (open && event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }}>
       <button
+        ref={trigger}
+        type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[#092909] transition-colors hover:bg-[#092909]/10"
-        aria-label="Change language"
+        className="flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-current/10 focus-visible:outline-2"
+        aria-label={t("changeLanguage")}
+        aria-expanded={open}
       >
         <FlagIcon locale={locale} className="h-[14px] w-[20px]" />
         <span className="text-xs font-semibold uppercase tracking-wide">

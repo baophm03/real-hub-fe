@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/lib/stores/auth-store";
 import { useUserStore } from "@/lib/stores/user-store";
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { getPortalEntry } from "@/config/portal-entry";
 import { usePostApiLogout } from "@/lib/api/endpoints/auth";
+import { cn } from "@/lib/utils";
 
 export interface HeaderAuthDropdownProps {
   initials: string;
@@ -36,21 +37,21 @@ export function HeaderAuthDropdown({ initials }: HeaderAuthDropdownProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center gap-2 rounded-full p-0 hover:bg-transparent transition-all duration-300">
+      <DropdownMenuTrigger aria-label={user?.fullName ?? t("signIn")} className="flex items-center gap-2 rounded-full p-0 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4">
         <Avatar className="size-8 rounded-full overflow-hidden">
           {user?.avatarFile?.url && (
             <AvatarImage src={user.avatarFile?.url} alt={user?.fullName ?? "User"} />
           )}
-          <AvatarFallback className="flex size-8 items-center justify-center rounded-full bg-[#092909]/10 text-xs font-medium text-[#092909]">
+          <AvatarFallback className="flex size-8 items-center justify-center rounded-full bg-[#edf3ec] text-xs font-medium text-[#163321]">
             {initials}
           </AvatarFallback>
         </Avatar>
-        <span className="hidden flex-col items-start leading-tight md:flex">
-          <span className="text-sm font-medium text-[#092909]">
+        <span className="hidden max-w-28 flex-col items-start leading-tight xl:flex">
+          <span className="w-full truncate text-left text-sm font-medium">
             {user?.fullName ?? "User"}
           </span>
           {user?.email && (
-            <span className="text-xs text-[#092909]/60">{user.email}</span>
+            <span className="w-full truncate text-left text-xs opacity-75">{user.email}</span>
           )}
         </span>
       </DropdownMenuTrigger>
@@ -85,24 +86,27 @@ export function HeaderAuthDropdown({ initials }: HeaderAuthDropdownProps) {
   );
 }
 
-export function HeaderGuestActions() {
+export function HeaderGuestActions({ overHero }: { overHero: boolean }) {
   const t = useTranslations("public");
   return (
     <>
       <Link
         href="/login"
-        className="hidden rounded-lg px-4 py-2 text-sm font-medium text-primary-foreground/70 transition-colors hover:text-primary-foreground md:block"
+        className={cn(
+          "hidden min-h-10 items-center whitespace-nowrap rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none lg:inline-flex xl:px-4",
+          overHero ? "border-white/60" : "border-[#bac7bb]",
+        )}
       >
         {t("signIn")}
       </Link>
       <Link
         href="/register"
-        className="group hidden items-center gap-2.5 rounded-lg bg-primary-foreground px-5 py-2.5 text-sm font-medium text-primary transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.2)] hover:-translate-y-[1px] active:scale-[0.97] md:inline-flex"
+        className={cn(
+          "hidden min-h-10 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:inline-flex xl:px-4",
+          overHero ? "bg-white text-[#163321] hover:bg-[#edf3ec] focus-visible:outline-white" : "bg-[#183b25] text-white hover:bg-[#245234] focus-visible:outline-[#183b25]",
+        )}
       >
-        <span>{t("signUp")}</span>
-        <span className="flex size-5 items-center justify-center rounded-full bg-primary/15 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-px">
-          <ArrowUpRight size={12} />
-        </span>
+        {t("signUp")}
       </Link>
     </>
   );
