@@ -24,14 +24,6 @@ export const metadata: Metadata = {
       }
     ],
   },
-  alternates: {
-    canonical: config.siteUrl,
-    languages: {
-      vi: `${config.siteUrl}/vi`,
-      en: `${config.siteUrl}/en`,
-      "x-default": `${config.siteUrl}/vi`,
-    },
-  },
   robots: {
     index: true,
     follow: true,

@@ -38,7 +38,7 @@ export default async function ProjectsPage({ params }: Props) {
       <PageBanner
         title={t("bannerTitle")}
         description={t("bannerDesc")}
-        backgroundImage="/background/projects.jpg"
+        backgroundImage="/background/home/home2.jpg"
         breadcrumbs={[{ label: tc("home"), href: "/" }, { label: t("breadcrumbTitle") }]}
       />
 

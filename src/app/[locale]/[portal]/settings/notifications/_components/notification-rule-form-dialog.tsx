@@ -49,7 +49,7 @@ interface Props {
 export function NotificationRuleFormDialog({ open, onOpenChange, editing }: Props) {
   const queryClient = useQueryClient();
   const [eventCode, setEventCode] = useState("LEAD_ASSIGNED");
-  const [receiverType, setReceiverType] = useState<string>("SALES_AGENT");
+  const [receiverType, setReceiverType] = useState<string>("RELATED");
   const [channel, setChannel] = useState<string>("IN_APP");
   const [templateId, setTemplateId] = useState<string>("");
   const [isEnabled, setIsEnabled] = useState(true);
@@ -96,7 +96,7 @@ export function NotificationRuleFormDialog({ open, onOpenChange, editing }: Prop
       setIsEnabled(editing.isEnabled);
     } else {
       setEventCode("LEAD_ASSIGNED");
-      setReceiverType("SALES_AGENT");
+      setReceiverType("RELATED");
       setChannel("IN_APP");
       setTemplateId("");
       setIsEnabled(true);
@@ -174,7 +174,7 @@ export function NotificationRuleFormDialog({ open, onOpenChange, editing }: Prop
                 </label>
                 <Select
                   value={receiverType}
-                  onValueChange={(v) => setReceiverType((v as string) ?? "SALES_AGENT")}
+                  onValueChange={(v) => setReceiverType((v as string) ?? "RELATED")}
                 >
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Chọn người nhận">

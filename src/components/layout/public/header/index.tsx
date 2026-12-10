@@ -11,7 +11,7 @@ import { HeaderMobileMenu } from "./components/header-mobile-menu";
 import { HeaderAuthDropdown, HeaderGuestActions } from "./components/header-auth-dropdown";
 import { LanguageSwitcher } from "./components/language-switcher";
 import { cn } from "@/lib/utils";
-import brandStyles from "./brand-mark.module.css";
+import brandStyles from "@/components/shared/brand-mark.module.css";
 
 export function PublicHeader() {
   const t = useTranslations("public");

@@ -1,4 +1,5 @@
 import {
+  Bell,
   Building2,
   Calendar,
   CircleUser,
@@ -25,6 +26,7 @@ export interface NavItem {
   href: string;
   icon: typeof House;
   permission?: { action: Actions; subject: Features };
+  badge?: "notifications";
 }
 
 export interface NavGroup {
@@ -42,6 +44,12 @@ export const navGroups: NavGroup[] = [
         label: "Dashboard",
         href: `/${entryPortal?.slug}`,
         icon: House,
+      },
+      {
+        label: "Thông báo",
+        href: `/${entryPortal?.slug}/notifications`,
+        icon: Bell,
+        badge: "notifications",
       },
     ],
   },

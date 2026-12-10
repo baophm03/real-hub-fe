@@ -9,7 +9,7 @@ import type { GetProjectsResponse, Project } from "@/lib/api/types/projects";
 import type { GetPropertiesResponse, Property } from "@/lib/api/types/properties";
 
 const BASE_URLS: Record<string, string> = {
-  vi: config.siteUrl,
+  vi: `${config.siteUrl}/vi`,
   en: `${config.siteUrl}/en`,
 };
 
@@ -19,7 +19,7 @@ const STATIC_ROUTES = [
   "/about",
   "/contact",
   "/projects",
-  "/news",
+  "/news/all",
 ];
 
 type SitemapEntry = MetadataRoute.Sitemap[number];

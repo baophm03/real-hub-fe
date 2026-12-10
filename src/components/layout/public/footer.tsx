@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { NewsletterForm } from "@/components/layout/public/newsletter-form";
 import { ContactInfoList } from "@/components/shared/contact-info-list";
+import { BrandLogo } from "@/components/shared/brand-logo";
 
 export function PublicFooter() {
   const t = useTranslations("public");
@@ -11,12 +12,9 @@ export function PublicFooter() {
       <div className="container pt-14 pb-8">
         <div className="grid grid-cols-12 gap-6 md:gap-8">
           <div className="col-span-12 md:col-span-4">
-            <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="RealHub" className="size-8 rounded-lg object-cover" />
-              <p className="font-serif text-xl font-semibold tracking-tight">
-                RealHub
-              </p>
-            </div>
+            <Link href="/" className="inline-flex" aria-label="RealHub">
+              <BrandLogo />
+            </Link>
             <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-foreground-muted">
               {t("tagline")}
             </p>

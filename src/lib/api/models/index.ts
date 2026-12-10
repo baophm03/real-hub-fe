@@ -186,6 +186,7 @@ export * from './getApiNewsCategoriesParams';
 export * from './getApiNewsCategoryCodeParams';
 export * from './getApiNewsParams';
 export * from './getApiNotificationRulesParams';
+export * from './getApiNotificationsCategory';
 export * from './getApiNotificationTemplatesChannel';
 export * from './getApiNotificationTemplatesParams';
 export * from './getApiNotificationsParams';

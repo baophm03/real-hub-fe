@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { Bell, CheckCheck, Inbox, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Bell, CheckCheck, Inbox, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,133 +11,29 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { NotificationRowContent } from "@/components/notifications/notification-row";
+import { resolveNotificationHref } from "@/components/notifications/notification-utils";
 import {
-  getGetApiNotificationsQueryKey,
-  getGetApiUnreadNotificationCountQueryKey,
-  useGetApiNotifications,
-  useGetApiUnreadNotificationCount,
-  usePatchApiMarkNotificationRead,
-  usePostApiMarkAllNotificationsRead,
-} from "@/lib/api/endpoints/notifications";
+  useMarkAllNotificationsRead,
+  useNotificationFeed,
+  useOpenNotification,
+  useUnreadNotificationCount,
+} from "@/components/notifications/use-notifications";
+import { usePortalSlug } from "@/lib/hooks/use-portal";
 import { cn } from "@/lib/utils";
 
-type UnknownRecord = Record<string, unknown>;
-
-interface NotificationItem {
-  id: string;
-  title: string;
-  body?: string;
-  createdAt?: string;
-  isRead: boolean;
-}
-
-function isRecord(value: unknown): value is UnknownRecord {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function readString(record: UnknownRecord, ...keys: string[]) {
-  for (const key of keys) {
-    const value = record[key];
-    if (typeof value === "string" && value.trim()) return value;
-  }
-  return undefined;
-}
-
-function extractNotificationItems(value: unknown): NotificationItem[] {
-  const list = Array.isArray(value)
-    ? value
-    : isRecord(value) && Array.isArray(value.data)
-      ? value.data
-      : isRecord(value) && Array.isArray(value.items)
-        ? value.items
-        : isRecord(value) && isRecord(value.data) && Array.isArray(value.data.items)
-          ? value.data.items
-          : [];
-
-  return list.flatMap((item) => {
-    if (!isRecord(item) || typeof item.id !== "string") return [];
-
-    const status = readString(item, "status")?.toUpperCase();
-    const isRead = item.isRead === true || item.readAt != null || status === "READ";
-
-    return [{
-      id: item.id,
-      title: readString(item, "title", "subject", "type") ?? "Thông báo mới",
-      body: readString(item, "body", "message", "content", "description"),
-      createdAt: readString(item, "createdAt", "sentAt", "updatedAt"),
-      isRead,
-    }];
-  });
-}
-
-function extractUnreadCount(value: unknown): number {
-  if (typeof value === "number") return value;
-  if (!isRecord(value)) return 0;
-
-  const count = value.count ?? value.unreadCount;
-  if (typeof count === "number") return count;
-  if (isRecord(value.data)) return extractUnreadCount(value.data);
-
-  return 0;
-}
-
-function formatNotificationTime(value?: string) {
-  if (!value) return "";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-
-  return new Intl.DateTimeFormat("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
-}
+const MENU_LIMIT = 8;
 
 export function NotificationMenu() {
   const [open, setOpen] = useState(false);
-  const queryClient = useQueryClient();
-
-  const { data: unreadCountRaw } = useGetApiUnreadNotificationCount({
-    query: {
-      refetchInterval: 60_000,
-      refetchIntervalInBackground: false,
-    },
+  const portal = usePortalSlug();
+  const unreadCount = useUnreadNotificationCount();
+  const { items: notifications, isLoading, isError, refetch } = useNotificationFeed({
+    limit: MENU_LIMIT,
+    enabled: open,
   });
-  const unreadCount = extractUnreadCount(unreadCountRaw);
-
-  const {
-    data: notificationsRaw,
-    isFetching: isLoadingNotifications,
-    isError: isNotificationsError,
-    refetch: refetchNotifications,
-  } = useGetApiNotifications(undefined, {
-    query: {
-      enabled: open,
-      refetchOnWindowFocus: false,
-    },
-  });
-  const notifications = useMemo(
-    () => extractNotificationItems(notificationsRaw),
-    [notificationsRaw],
-  );
-
-  const refreshNotificationData = () => {
-    void queryClient.invalidateQueries({ queryKey: getGetApiNotificationsQueryKey() });
-    void queryClient.invalidateQueries({
-      queryKey: getGetApiUnreadNotificationCountQueryKey(),
-    });
-  };
-
-  const { mutate: markAsRead, isPending: isMarkingAsRead } =
-    usePatchApiMarkNotificationRead({
-      mutation: { onSuccess: refreshNotificationData },
-    });
-  const { mutate: markAllAsRead, isPending: isMarkingAllAsRead } =
-    usePostApiMarkAllNotificationsRead({
-      mutation: { onSuccess: refreshNotificationData },
-    });
+  const openNotification = useOpenNotification({ fallbackToList: true });
+  const { markAllAsRead, isPending: isMarkingAllAsRead } = useMarkAllNotificationsRead();
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -168,7 +64,7 @@ export function NotificationMenu() {
 
       <DropdownMenuContent
         align="end"
-        className="z-20 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-surface p-0 shadow-[0_12px_40px_-12px_rgba(26,22,20,0.12)]"
+        className="z-20 mt-2 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-surface p-0 shadow-[0_12px_40px_-12px_rgba(26,22,20,0.12)]"
       >
         <div className="flex items-center justify-between px-4 py-3">
           <div>
@@ -184,7 +80,7 @@ export function NotificationMenu() {
               variant="ghost"
               size="xs"
               disabled={isMarkingAllAsRead}
-              onClick={() => markAllAsRead()}
+              onClick={markAllAsRead}
               className="text-xs text-foreground-muted hover:text-foreground"
             >
               <CheckCheck size={14} />
@@ -194,20 +90,23 @@ export function NotificationMenu() {
         </div>
         <DropdownMenuSeparator className="m-0" />
 
-        <div className="max-h-[min(28rem,calc(100dvh-7rem))] overflow-y-auto" aria-busy={isLoadingNotifications}>
-          {isLoadingNotifications ? (
+        <div className="max-h-[min(28rem,calc(100dvh-10rem))] overflow-y-auto" aria-busy={isLoading}>
+          {isLoading ? (
             <div className="space-y-3 p-4" aria-label="Đang tải thông báo">
               {[0, 1, 2].map((item) => (
-                <div key={item} className="animate-pulse space-y-2">
-                  <div className="h-3 w-3/4 rounded bg-border/50" />
-                  <div className="h-3 w-full rounded bg-border/30" />
+                <div key={item} className="flex animate-pulse gap-3">
+                  <div className="size-8 rounded-xl bg-border/50" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3 w-3/4 rounded bg-border/50" />
+                    <div className="h-3 w-full rounded bg-border/30" />
+                  </div>
                 </div>
               ))}
             </div>
-          ) : isNotificationsError ? (
+          ) : isError ? (
             <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
               <p className="text-sm font-medium">Không thể tải thông báo</p>
-              <Button variant="outline" size="sm" onClick={() => refetchNotifications()}>
+              <Button variant="outline" size="sm" onClick={() => refetch()}>
                 <RefreshCw size={14} />
                 Thử lại
               </Button>
@@ -222,41 +121,31 @@ export function NotificationMenu() {
             notifications.map((notification) => (
               <DropdownMenuItem
                 key={notification.id}
-                disabled={isMarkingAsRead}
-                onClick={() => {
-                  if (!notification.isRead) markAsRead({ id: notification.id });
-                }}
+                onClick={() => openNotification(notification)}
                 className={cn(
                   "flex cursor-pointer items-start gap-3 rounded-none px-4 py-3 text-left hover:bg-surface-muted focus:bg-surface-muted",
                   !notification.isRead && "bg-accent-blue/30",
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "mt-1.5 size-1.5 shrink-0 rounded-full",
-                    notification.isRead ? "bg-border-strong" : "bg-accent-blue-text",
-                  )}
+                <NotificationRowContent
+                  compact
+                  notification={notification}
+                  hasLink={resolveNotificationHref(portal, notification) !== null}
                 />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-foreground">
-                    {notification.title}
-                  </span>
-                  {notification.body && (
-                    <span className="mt-0.5 block line-clamp-2 text-xs leading-relaxed text-foreground-muted">
-                      {notification.body}
-                    </span>
-                  )}
-                  {notification.createdAt && (
-                    <span className="mt-1 block font-mono text-[10px] text-foreground-muted">
-                      {formatNotificationTime(notification.createdAt)}
-                    </span>
-                  )}
-                </span>
               </DropdownMenuItem>
             ))
           )}
         </div>
+
+        <DropdownMenuSeparator className="m-0" />
+        <Link
+          href={`/${portal}/notifications`}
+          onClick={() => setOpen(false)}
+          className="flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium text-foreground-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+        >
+          Xem tất cả thông báo
+          <ArrowRight size={13} />
+        </Link>
       </DropdownMenuContent>
     </DropdownMenu>
   );
