@@ -47,6 +47,7 @@ const topNamespaces = [
   "errors",
   "leads",
   "nav",
+  "notifications",
   "properties",
   "settings",
   "validation",

@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import { usePortalPath } from "@/lib/hooks/use-portal";
 import { leadStatusConfig } from "./constants";
 import type { DashboardLead } from "./types";
@@ -17,16 +18,16 @@ const statusTile: Record<string, string> = {
 
 interface RecentLeadsProps {
   leads: DashboardLead[];
+  className?: string;
 }
 
-export function RecentLeads({ leads }: RecentLeadsProps) {
+export function RecentLeads({ leads, className }: RecentLeadsProps) {
   const portalPath = usePortalPath();
 
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 animate-fade-up-delay-2">
-      <Card className="lg:col-span-3">
+    <Card className={cn("h-full gap-5 rounded-2xl", className)}>
         <CardHeader>
-          <CardTitle>Nguồn khách hàng</CardTitle>
+          <CardTitle className="font-medium">Nguồn khách hàng gần đây</CardTitle>
           <CardAction>
             <Link
               href={portalPath("/leads")}
@@ -49,17 +50,16 @@ export function RecentLeads({ leads }: RecentLeadsProps) {
                     key={lead.id}
                     className="group flex flex-col gap-2 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between transition-colors"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
                         className={`flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${statusTile[lead.status] ?? "bg-surface-muted text-foreground-muted"}`}
                       >
                         {(lead.customer?.fullName ?? lead.phoneNormalized ?? "K").charAt(0).toUpperCase()}
                       </span>
-                      <div className="flex flex-col gap-0.5">
-                        <span className="text-sm font-medium">{lead.customer?.fullName ?? lead.phoneNormalized ?? "Khach vang"}</span>
-                        <span className="text-xs text-foreground-muted tabular-nums">
-                          {lead.customer?.phone ?? lead.phoneNormalized ?? "-"}
-                          {lead.property ? ` · ${lead.property.title}` : ""}
+                      <div className="flex min-w-0 flex-col gap-0.5">
+                        <span className="text-sm font-medium">{lead.customer?.fullName ?? lead.phoneNormalized ?? "Khách vãng lai"}</span>
+                        <span className="truncate text-xs text-foreground-muted tabular-nums">
+                          {[lead.customer?.phone ?? lead.phoneNormalized, lead.property?.title].filter(Boolean).join(" · ") || "-"}
                         </span>
                       </div>
                     </div>
@@ -72,7 +72,6 @@ export function RecentLeads({ leads }: RecentLeadsProps) {
             )}
           </div>
         </CardContent>
-      </Card>
-    </div>
+    </Card>
   );
 }

@@ -10,7 +10,7 @@ import type { CreateNotificationRuleDtoChannel } from './createNotificationRuleD
 
 export interface CreateNotificationRuleDto {
   eventCode: string;
-  /** Role code thật trong hệ thống (SALES, TEAM_LEADER, AGENCY_ADMIN, OWNER, CUSTOMER, COLLABORATOR, OPERATOR, SUPER_ADMIN) hoặc ALL_USERS / ASSIGNED_USER */
+  /** Nhóm người nhận. RELATED = mọi người liên quan trực tiếp tới đối tượng; ASSIGNED_USER/OWNER/CUSTOMER/TEAM_LEADER = người liên quan theo vai trò; SALES/COLLABORATOR = người liên quan có role đó; ADMIN/AGENCY_ADMIN/OPERATOR/SUPER_ADMIN = quản trị tenant. */
   receiverType: CreateNotificationRuleDtoReceiverType;
   channel?: CreateNotificationRuleDtoChannel;
   templateId?: string;

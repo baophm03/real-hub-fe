@@ -11,14 +11,15 @@ export type UpdateNotificationRuleDtoReceiverType = typeof UpdateNotificationRul
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const UpdateNotificationRuleDtoReceiverType = {
-  SALES: 'SALES',
-  TEAM_LEADER: 'TEAM_LEADER',
-  AGENCY_ADMIN: 'AGENCY_ADMIN',
+  RELATED: 'RELATED',
+  ASSIGNED_USER: 'ASSIGNED_USER',
   OWNER: 'OWNER',
   CUSTOMER: 'CUSTOMER',
+  TEAM_LEADER: 'TEAM_LEADER',
+  SALES: 'SALES',
   COLLABORATOR: 'COLLABORATOR',
+  ADMIN: 'ADMIN',
+  AGENCY_ADMIN: 'AGENCY_ADMIN',
   OPERATOR: 'OPERATOR',
   SUPER_ADMIN: 'SUPER_ADMIN',
-  ALL_USERS: 'ALL_USERS',
-  ASSIGNED_USER: 'ASSIGNED_USER',
 } as const;

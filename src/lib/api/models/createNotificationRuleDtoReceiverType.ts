@@ -7,21 +7,22 @@
  */
 
 /**
- * Role code thật trong hệ thống (SALES, TEAM_LEADER, AGENCY_ADMIN, OWNER, CUSTOMER, COLLABORATOR, OPERATOR, SUPER_ADMIN) hoặc ALL_USERS / ASSIGNED_USER
+ * Nhóm người nhận. RELATED = mọi người liên quan trực tiếp tới đối tượng; ASSIGNED_USER/OWNER/CUSTOMER/TEAM_LEADER = người liên quan theo vai trò; SALES/COLLABORATOR = người liên quan có role đó; ADMIN/AGENCY_ADMIN/OPERATOR/SUPER_ADMIN = quản trị tenant.
  */
 export type CreateNotificationRuleDtoReceiverType = typeof CreateNotificationRuleDtoReceiverType[keyof typeof CreateNotificationRuleDtoReceiverType];
 
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const CreateNotificationRuleDtoReceiverType = {
-  SALES: 'SALES',
-  TEAM_LEADER: 'TEAM_LEADER',
-  AGENCY_ADMIN: 'AGENCY_ADMIN',
+  RELATED: 'RELATED',
+  ASSIGNED_USER: 'ASSIGNED_USER',
   OWNER: 'OWNER',
   CUSTOMER: 'CUSTOMER',
+  TEAM_LEADER: 'TEAM_LEADER',
+  SALES: 'SALES',
   COLLABORATOR: 'COLLABORATOR',
+  ADMIN: 'ADMIN',
+  AGENCY_ADMIN: 'AGENCY_ADMIN',
   OPERATOR: 'OPERATOR',
   SUPER_ADMIN: 'SUPER_ADMIN',
-  ALL_USERS: 'ALL_USERS',
-  ASSIGNED_USER: 'ASSIGNED_USER',
 } as const;

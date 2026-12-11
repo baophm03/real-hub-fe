@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { ChartCard } from "./chart-card";
 import { TrendChart } from "./trend-chart";
 import { BreakdownChart } from "./breakdown-chart";
@@ -16,19 +16,29 @@ interface DashboardChartsProps {
   isLoading: boolean;
   isOwnerPortal: boolean;
   isSalesPortal: boolean;
+  /** Danh sách nguồn khách gần đây — đặt chung lưới để lấp đầy bố cục */
+  recentLeads: ReactNode;
 }
 
-export function DashboardCharts({ charts, isLoading, isOwnerPortal, isSalesPortal }: DashboardChartsProps) {
+const DEALS_COLOR = "#2a5f3f";
+const LEADS_COLOR = "#1F6C9F";
+
+/** Lưới 3 cột (xl) / 2 cột (md): biểu đồ rộng chiếm 2 cột, biểu đồ phân loại chiếm 1 cột. */
+export function DashboardCharts({ charts, isLoading, isOwnerPortal, isSalesPortal, recentLeads }: DashboardChartsProps) {
+  const wide = "md:col-span-2";
+
   if (isLoading) {
     return (
-      <div className="flex h-40 items-center justify-center text-foreground-muted">
-        <Loader2 size={20} className="animate-spin" />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {[wide, "", "", wide].map((cls, i) => (
+          <div key={i} className={`h-[360px] animate-pulse rounded-2xl bg-surface-muted ${cls}`} />
+        ))}
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 animate-fade-up-delay-2">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 animate-fade-up-delay-2">
       {isOwnerPortal ? (
         <>
           <ChartCard title="BĐS theo trạng thái xuất bản">
@@ -37,11 +47,12 @@ export function DashboardCharts({ charts, isLoading, isOwnerPortal, isSalesPorta
           <ChartCard title="BĐS theo trạng thái duyệt">
             <BreakdownChart data={charts?.propertiesByVerification ?? []} labels={verificationLabels} />
           </ChartCard>
+          <div className="md:col-span-2 xl:col-span-1">{recentLeads}</div>
         </>
       ) : isSalesPortal ? (
         <>
-          <ChartCard title="Xu hướng giao dịch (6 tháng)">
-            <TrendChart data={charts?.dealsTrend ?? []} label="deals" />
+          <ChartCard title="Xu hướng giao dịch" description="Số giao dịch mới trong 6 tháng gần nhất" className={wide}>
+            <TrendChart series={[{ key: "deals", label: "Giao dịch", color: DEALS_COLOR, data: charts?.dealsTrend ?? [] }]} />
           </ChartCard>
           <ChartCard title="Giao dịch theo trạng thái">
             <BarBreakdown data={charts?.dealsByStatus ?? []} labels={dealStatusLabels} />
@@ -49,14 +60,21 @@ export function DashboardCharts({ charts, isLoading, isOwnerPortal, isSalesPorta
           <ChartCard title="Nguồn khách hàng theo trạng thái">
             <BarBreakdown data={charts?.leadsByStatus ?? []} labels={leadStatusConfigLabels} />
           </ChartCard>
+          <div className={wide}>{recentLeads}</div>
         </>
       ) : (
         <>
-          <ChartCard title="Xu hướng giao dịch (6 tháng)">
-            <TrendChart data={charts?.dealsTrend ?? []} label="deals" />
-          </ChartCard>
-          <ChartCard title="Xu hướng nguồn khách (6 tháng)">
-            <TrendChart data={charts?.leadsTrend ?? []} color="#1F6C9F" label="leads" />
+          <ChartCard
+            title="Xu hướng 6 tháng"
+            description="Nguồn khách hàng và giao dịch mới theo tháng"
+            className={wide}
+          >
+            <TrendChart
+              series={[
+                { key: "leads", label: "Nguồn khách hàng", color: LEADS_COLOR, data: charts?.leadsTrend ?? [] },
+                { key: "deals", label: "Giao dịch", color: DEALS_COLOR, data: charts?.dealsTrend ?? [] },
+              ]}
+            />
           </ChartCard>
           <ChartCard title="BĐS theo trạng thái duyệt">
             <BreakdownChart data={charts?.propertiesByVerification ?? []} labels={verificationLabels} />
@@ -64,6 +82,7 @@ export function DashboardCharts({ charts, isLoading, isOwnerPortal, isSalesPorta
           <ChartCard title="Giao dịch theo trạng thái">
             <BarBreakdown data={charts?.dealsByStatus ?? []} labels={dealStatusLabels} />
           </ChartCard>
+          <div className={wide}>{recentLeads}</div>
         </>
       )}
     </div>

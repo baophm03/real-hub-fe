@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { SectionHeading } from "@/components/shared/section-heading";
 
 interface HomeSectionProps {
   eyebrow: string;
@@ -30,17 +31,7 @@ export function HomeSection({
     <section className={cn("py-12 md:py-16", className)}>
       <div className="container">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-3">
-            <span className="w-fit rounded-full bg-primary/8 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-primary">
-              {eyebrow}
-            </span>
-            <h2 className="font-serif text-3xl font-semibold tracking-tighter text-foreground md:text-4xl">
-              {title}
-            </h2>
-            {description && (
-              <p className="max-w-[52ch] text-sm leading-relaxed text-foreground-muted">{description}</p>
-            )}
-          </div>
+          <SectionHeading eyebrow={eyebrow} title={title} description={description} />
           {viewAllHref && viewAllLabel && (
             <Link
               href={viewAllHref}

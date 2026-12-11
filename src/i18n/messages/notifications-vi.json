@@ -1,0 +1,13 @@
+{
+  "title": "Thông báo",
+  "unread": "{count} chưa đọc",
+  "markAllRead": "Đọc hết",
+  "loading": "Đang tải thông báo",
+  "loadError": "Không thể tải thông báo",
+  "retry": "Thử lại",
+  "empty": "Chưa có thông báo",
+  "emptyHint": "Thông báo mới sẽ xuất hiện tại đây.",
+  "viewAll": "Xem tất cả thông báo",
+  "triggerLabel": "Thông báo",
+  "triggerLabelUnread": "Thông báo, {count} chưa đọc"
+}
