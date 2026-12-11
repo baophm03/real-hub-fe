@@ -16,10 +16,10 @@ export function BarBreakdown({ data, labels }: BarBreakdownProps) {
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-        <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="var(--foreground-muted)" />
-        <YAxis tick={{ fontSize: 11 }} stroke="var(--foreground-muted)" allowDecimals={false} />
+        <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="var(--foreground-muted)" tickLine={false} axisLine={false} />
+        <YAxis tick={{ fontSize: 11 }} stroke="var(--foreground-muted)" allowDecimals={false} tickLine={false} axisLine={false} />
         <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--surface-muted)", opacity: 0.4 }} />
-        <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+        <Bar dataKey="value" name="Số lượng" radius={[6, 6, 0, 0]} maxBarSize={48}>
           {chartData.map((d, i) => (
             <Cell key={i} fill={STATUS_COLORS[d.rawLabel] ?? CHART_COLORS[i % CHART_COLORS.length]} />
           ))}

@@ -42,3 +42,16 @@ Next.js 16 App Router + React 18 + Tailwind CSS 4 + Zustand + TanStack Query v5 
 - Swagger: `http://localhost:3001/api/docs`
 - Tenant code: `DEMO`
 - Seed: `admin@demo.realhub.local` / `Admin@123456` (SUPER_ADMIN), `sales@demo.realhub.local` / `Sales@123456` (SALES)
+
+## Notifications (in-app)
+- Người nhận do BE quyết định (`real-hub-be/src/modules/notifications/events`): chỉ người **liên quan trực tiếp** tới đối tượng + admin tenant với event giám sát. FE không lọc lại.
+- Mỗi thông báo có `entityType` + `entityId`; link đích tính ở FE theo portal: `resolveNotificationHref()` trong `src/components/notifications/notification-utils.ts`. Thêm entityType mới → cập nhật hàm này.
+- Header trang công khai cũng có chuông (chỉ khi đã đăng nhập): `NotificationMenu variant="public" portal={…}` — ngoài portal phải truyền `portal` lấy từ role (`getPortalEntry`) vì URL không chứa portal. Nhãn UI dùng namespace i18n `notifications`. Không thêm mục "Thông báo" vào avatar dropdown (tránh trùng chuông).
+- Hook dùng chung: `src/components/notifications/use-notifications.ts` (feed infinite, unread count, mở thông báo = đánh dấu đọc + điều hướng). Trang danh sách: `/[portal]/notifications`; mục sidebar có `badge: "notifications"`.
+
+## Dashboard theo role
+- `/[portal]` render theo portal: `customer-portal` → `CustomerDashboard`, `owner-portal` → `OwnerDashboard`, `sales-portal` → `SalesDashboard` (API `GET /api/dashboard/{customer|owner|sales}`, chỉ dữ liệu của chính user); `dashboard` → dashboard quản trị.
+
+## API client
+- `orval` (`pnpm gen:api`) regenerate toàn bộ `src/lib/api` với `clean: true` — FE và BE có thể lệch nhau, nên kiểm tra `git diff src/lib/api` sau khi gen; nếu kéo theo thay đổi ngoài phạm vi, chỉ gen theo tag cần thiết (`input.filters.tags`) và copy file liên quan.
+- Verify FE: `npx tsc --noEmit -p tsconfig.json` (chưa có cấu hình ESLint).

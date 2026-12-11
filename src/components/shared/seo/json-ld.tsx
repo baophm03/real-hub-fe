@@ -16,11 +16,11 @@ export function organizationJsonLd(locale: string) {
     "@type": "Organization",
     "@id": "https://realhub.vn/#organization",
     name: "RealHub",
-    url: locale === "vi" ? "https://realhub.vn" : "https://en.realhub.vn",
+    url: `https://realhub.vn/${locale}`,
     description:
       locale === "vi"
-        ? "Nền tảng bất động sản đa tenant cho Agency, Developer, Distributor"
-        : "Multi-tenant Real Estate Platform for Agency, Developer, Distributor",
+        ? "Hệ sinh thái bất động sản kết nối khách hàng, chủ nhà, chủ đầu tư, sales và agency"
+        : "Real estate ecosystem connecting customers, owners, developers, sales agents and agencies",
     areaServed: "VN",
   };
 }
@@ -29,7 +29,7 @@ export function websiteJsonLd(locale: string) {
   return {
     "@type": "WebSite",
     "@id": "https://realhub.vn/#website",
-    url: locale === "vi" ? "https://realhub.vn" : "https://en.realhub.vn",
+    url: `https://realhub.vn/${locale}`,
     name: "RealHub",
     inLanguage: locale === "vi" ? "vi-VN" : "en-US",
     publisher: { "@id": "https://realhub.vn/#organization" },

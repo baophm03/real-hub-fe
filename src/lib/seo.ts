@@ -33,6 +33,15 @@ function render(tmpl: string, ctx: SeoContext): string {
   return tmpl.replace(/\{\{(\w+)\}\}/g, (_, key: string) => ctx[key] ?? "");
 }
 
+/** Canonical + hreflang cho một route public theo locale (vd: path "/about"). */
+export function buildLocaleAlternates(path: string, locale: string): Metadata["alternates"] {
+  const url = (l: string) => `${config.siteUrl}/${l}${path}`;
+  return {
+    canonical: url(locale),
+    languages: { vi: url("vi"), en: url("en"), "x-default": url("vi") },
+  };
+}
+
 const DEFAULT_OG_IMAGE = `${config.siteUrl}/thumbnail-seo.webp`;
 
 function resolveOgImage(context: SeoContext): string {
@@ -47,18 +56,22 @@ export async function generateSeoMetadata(
   pageType: SeoPageType,
   context: SeoContext = {},
   fallback: Metadata = {},
+  locale?: string,
 ): Promise<Metadata> {
   let template: RawSeoTemplate | null = null;
 
-  try {
-    const res = (await getApiResolveSeoMeta({ pageType } as any)) as unknown as ResolveApiResponse;
+  // Template SEO trong admin hiện chỉ có tiếng Việt — locale khác dùng nội dung i18n trong fallback.
+  if (!locale || locale === "vi") {
+    try {
+      const res = (await getApiResolveSeoMeta({ pageType } as any)) as unknown as ResolveApiResponse;
 
-    if (res && !(res as any).message) {
-      template = (res.data ?? (res as any)) as RawSeoTemplate | null;
-      if (template && !template.titleTemplate) template = null;
+      if (res && !(res as any).message) {
+        template = (res.data ?? (res as any)) as RawSeoTemplate | null;
+        if (template && !template.titleTemplate) template = null;
+      }
+    } catch {
+      template = null;
     }
-  } catch {
-    template = null;
   }
 
   if (!template) {
@@ -67,7 +80,7 @@ export async function generateSeoMetadata(
       openGraph: {
         ...(fallback.openGraph as any),
         siteName: "RealHub",
-        locale: "vi_VN",
+        locale: (fallback.openGraph as any)?.locale ?? "vi_VN",
         images: [
           {
             url: resolveOgImage(context),
@@ -103,7 +116,7 @@ export async function generateSeoMetadata(
       title: ogTitle || title || (fallback.title as string),
       description: ogDescription || description || (fallback.description as string),
       siteName: "RealHub",
-      locale: "vi_VN",
+      locale: (fallback.openGraph as any)?.locale ?? "vi_VN",
       type: "website",
       images: [
         {
