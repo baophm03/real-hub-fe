@@ -53,11 +53,13 @@ export function useRefreshNotifications() {
 
 /**
  * Mở 1 thông báo: đánh dấu đã đọc (cập nhật badge ngay) rồi chuyển tới đối tượng liên quan.
- * Trả về false nếu portal hiện tại không có trang đích.
+ * Trả về false nếu portal không có trang đích.
  */
-export function useOpenNotification(options: { fallbackToList?: boolean } = {}) {
+export function useOpenNotification(options: { fallbackToList?: boolean; portal?: string } = {}) {
   const router = useRouter();
-  const portal = usePortalSlug();
+  const currentPortal = usePortalSlug();
+  // Ngoài portal (vd: header trang công khai) phải truyền portal theo role vì URL không chứa portal.
+  const portal = options.portal ?? currentPortal;
   const queryClient = useQueryClient();
   const refresh = useRefreshNotifications();
   const { mutate: markAsRead } = usePatchApiMarkNotificationRead({ mutation: { onSettled: refresh } });

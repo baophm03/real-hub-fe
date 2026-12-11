@@ -10,6 +10,8 @@ import { HeaderDesktopNav, useNavLinks } from "./components/header-desktop-nav";
 import { HeaderMobileMenu } from "./components/header-mobile-menu";
 import { HeaderAuthDropdown, HeaderGuestActions } from "./components/header-auth-dropdown";
 import { LanguageSwitcher } from "./components/language-switcher";
+import { NotificationMenu } from "@/components/layout/portal/notification-menu";
+import { getPortalEntry } from "@/config/portal-entry";
 import { cn } from "@/lib/utils";
 import brandStyles from "@/components/shared/brand-mark.module.css";
 
@@ -26,6 +28,7 @@ export function PublicHeader() {
 
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const user = useUserStore((s) => s.user);
+  const portalSlug = getPortalEntry(user?.roles?.map((r) => r.code))?.slug;
 
   useEffect(() => {
     setMounted(true);
@@ -115,6 +118,10 @@ export function PublicHeader() {
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <LanguageSwitcher />
+
+          {mounted && isAuthenticated && portalSlug && (
+            <NotificationMenu variant="public" portal={portalSlug} overHero={overHero} />
+          )}
 
           {mounted && isAuthenticated ? (
             !mobileOpen && <HeaderAuthDropdown initials={initials} />

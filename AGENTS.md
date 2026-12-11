@@ -46,6 +46,7 @@ Next.js 16 App Router + React 18 + Tailwind CSS 4 + Zustand + TanStack Query v5 
 ## Notifications (in-app)
 - Người nhận do BE quyết định (`real-hub-be/src/modules/notifications/events`): chỉ người **liên quan trực tiếp** tới đối tượng + admin tenant với event giám sát. FE không lọc lại.
 - Mỗi thông báo có `entityType` + `entityId`; link đích tính ở FE theo portal: `resolveNotificationHref()` trong `src/components/notifications/notification-utils.ts`. Thêm entityType mới → cập nhật hàm này.
+- Header trang công khai cũng có chuông (chỉ khi đã đăng nhập): `NotificationMenu variant="public" portal={…}` — ngoài portal phải truyền `portal` lấy từ role (`getPortalEntry`) vì URL không chứa portal. Nhãn UI dùng namespace i18n `notifications`. Không thêm mục "Thông báo" vào avatar dropdown (tránh trùng chuông).
 - Hook dùng chung: `src/components/notifications/use-notifications.ts` (feed infinite, unread count, mở thông báo = đánh dấu đọc + điều hướng). Trang danh sách: `/[portal]/notifications`; mục sidebar có `badge: "notifications"`.
 
 ## Dashboard theo role

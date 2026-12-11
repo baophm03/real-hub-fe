@@ -1,0 +1,13 @@
+{
+  "title": "Notifications",
+  "unread": "{count} unread",
+  "markAllRead": "Mark all read",
+  "loading": "Loading notifications",
+  "loadError": "Couldn't load notifications",
+  "retry": "Retry",
+  "empty": "No notifications yet",
+  "emptyHint": "New notifications will appear here.",
+  "viewAll": "View all notifications",
+  "triggerLabel": "Notifications",
+  "triggerLabelUnread": "Notifications, {count} unread"
+}
