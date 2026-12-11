@@ -35,6 +35,7 @@ export const dealStatusLabels: Record<string, string> = {
   CONTRACT_PENDING: "Chờ hợp đồng",
   SIGNED: "Đã ký",
   COMPLETED: "Hoàn thành",
+  SUCCESS: "Thành công",
   CANCELLED: "Hủy",
 };
 
@@ -59,6 +60,7 @@ export const STATUS_COLORS: Record<string, string> = {
   CONTRACT_PENDING: "#8fb5a0",
   SIGNED: "#1F6C9F",
   COMPLETED: "#2a5f3f",
+  SUCCESS: "#2a5f3f",
   CANCELLED: "#9F2F2D",
   DRAFT: "#787774",
   PENDING: "#956400",

@@ -14,6 +14,7 @@ export function CtaSection() {
       primaryHref="/register"
       secondaryLabel={t("ctaContact")}
       secondaryHref="/contact"
+      className="py-14 md:py-20"
     />
   );
 }

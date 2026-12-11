@@ -5,7 +5,11 @@
  * Multi-tenant Real Estate Platform API
  * OpenAPI spec version: v1
  */
+import type { GetApiNotificationsCategory } from './getApiNotificationsCategory';
 
 export type GetApiNotificationsParams = {
 unreadOnly?: string;
+category?: GetApiNotificationsCategory;
+limit?: string;
+offset?: string;
 };

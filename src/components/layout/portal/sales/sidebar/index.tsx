@@ -6,8 +6,10 @@ import { TrendingUp } from "lucide-react";
 import { navGroups } from "./nav.config";
 import { ability } from "@/config/casl/ability";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { routing } from "@/i18n/routing";
 import { SidebarCollapse } from "../../shared/sidebar-collapse";
+import { NotificationNavBadge } from "@/components/notifications/notification-nav-badge";
 
 export function Sidebar() {
   const rawPathname = usePathname();
@@ -19,21 +21,12 @@ export function Sidebar() {
       {(collapsed) => (
         <>
           <Link href="/" className="group flex h-16 items-center gap-2.5 px-4" title="RealHub">
-            <img
-              src="/logo.png"
-              alt="RealHub"
-              className="size-9 shrink-0 rounded-lg object-cover transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+            <BrandLogo
+              compact={collapsed}
+              subtitle="Sales Portal"
+              subtitleClassName="text-accent-blue-text"
+              markClassName="transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
             />
-            {!collapsed && (
-              <div className="flex flex-col leading-none">
-                <span className="font-serif text-lg font-semibold tracking-tight text-foreground">
-                  RealHub
-                </span>
-                <span className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.2em] text-accent-blue-text">
-                  Sales Portal
-                </span>
-              </div>
-            )}
           </Link>
 
           <nav className="flex-1 overflow-y-auto px-3 py-4">
@@ -63,7 +56,7 @@ export function Sidebar() {
                             href={item.href}
                             title={collapsed ? item.label : undefined}
                             className={cn(
-                              "group flex items-center rounded-full text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                              "group relative flex items-center rounded-full text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
                               collapsed ? "justify-center px-2 py-2.5" : "gap-3 px-4 py-2.5",
                               isActive
                                 ? "bg-primary text-primary-foreground shadow-sm"
@@ -78,6 +71,7 @@ export function Sidebar() {
                               )}
                             />
                             {!collapsed && <span>{item.label}</span>}
+                            {item.badge === "notifications" && <NotificationNavBadge collapsed={collapsed} />}
                           </Link>
                         </li>
                       );

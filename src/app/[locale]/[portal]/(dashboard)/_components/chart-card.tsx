@@ -1,17 +1,24 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { ReactNode } from "react";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 interface ChartCardProps {
   title: string;
-  children: React.ReactNode;
+  description?: string;
+  action?: ReactNode;
+  className?: string;
+  children: ReactNode;
 }
 
-export function ChartCard({ title, children }: ChartCardProps) {
+export function ChartCard({ title, description, action, className, children }: ChartCardProps) {
   return (
-    <Card>
+    <Card className={cn("gap-5 rounded-2xl", className)}>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className="font-medium">{title}</CardTitle>
+        {description && <CardDescription className="text-xs text-foreground-muted">{description}</CardDescription>}
+        {action && <CardAction>{action}</CardAction>}
       </CardHeader>
-      <CardContent>{children}</CardContent>
+      <CardContent className="flex-1 justify-center">{children}</CardContent>
     </Card>
   );
 }

@@ -1,58 +1,40 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Hero } from "./_components/hero";
-import { StatsBar } from "./_components/stats-bar";
-import { FeaturedPropertiesSection } from "./_components/featured-properties-section";
-import { FeaturedProjects } from "./_components/featured-projects";
+import { FeaturedMarket } from "./_components/featured-market";
+import { SpotlightDevelopers } from "./_components/spotlight-developers";
 import { FeaturedNews } from "./_components/featured-news";
 import { CtaSection } from "./_components/cta-section";
 import { RevealSection } from "@/components/shared/reveal-section";
-import { generateSeoMetadata } from "@/lib/seo";
+import { buildLocaleAlternates, generateSeoMetadata } from "@/lib/seo";
 import { buildStaticContext } from "@/lib/seo-context";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("public.home");
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "public.home" });
   return generateSeoMetadata("HOME", buildStaticContext(), {
     title: t("metaTitle"),
     description: t("metaDesc"),
-  });
+    alternates: buildLocaleAlternates("", locale),
+  }, locale);
 }
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("public.home");
 
   return (
     <>
       <Hero />
       <RevealSection>
-        <StatsBar />
+        <SpotlightDevelopers />
       </RevealSection>
       <RevealSection>
-        <FeaturedPropertiesSection
-          transactionType="SALE"
-          eyebrow={t("saleEyebrow")}
-          title={t("saleTitle")}
-          description={t("saleDesc")}
-          sectionClassName="bg-white"
-        />
-      </RevealSection>
-      <RevealSection>
-        <FeaturedPropertiesSection
-          transactionType="RENT"
-          eyebrow={t("rentEyebrow")}
-          title={t("rentTitle")}
-          description={t("rentDesc")}
-          sectionClassName="bg-surface-muted/30"
-        />
-      </RevealSection>
-      <RevealSection>
-        <FeaturedProjects />
+        <FeaturedMarket />
       </RevealSection>
       <RevealSection>
         <FeaturedNews />

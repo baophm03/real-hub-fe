@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Bell, Filter } from "lucide-react";
+import { Bell, ChevronDown, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -114,6 +114,8 @@ export function ListingsFilter({
     setDraftProjectId(currentProjectId || "");
   }, [currentTransactionType, currentProvinceId, currentDistrictId, currentWardId, currentTypes, currentPriceFrom, currentPriceTo, currentMinArea, currentMaxArea, currentProjectId]);
 
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   const hasFilters =
     draftSelectedTypes.length > 0 ||
     draftTransactionType !== "ALL" ||
@@ -179,9 +181,38 @@ export function ListingsFilter({
     return parts.length > 0 ? `${pathname}?${parts.join("&")}` : pathname;
   };
 
-  const applyFilters = () => {
-    router.push(buildUrl());
-  };
+  const draftSignature = JSON.stringify([
+    draftTransactionType,
+    draftSelectedZone,
+    draftDistrictId,
+    draftWardId,
+    draftSelectedTypes.join(","),
+    draftPriceFrom,
+    draftPriceTo,
+    draftMinArea,
+    draftMaxArea,
+    draftProjectId,
+  ]);
+  const currentSignature = JSON.stringify([
+    currentTransactionType || "ALL",
+    currentProvinceId || "",
+    currentDistrictId || "",
+    currentWardId || "",
+    (currentTypes || []).join(","),
+    currentPriceFrom || "",
+    currentPriceTo || "",
+    currentMinArea || "",
+    currentMaxArea || "",
+    currentProjectId || "",
+  ]);
+
+  // Auto-apply: đẩy draft lên URL (debounce) mỗi khi người dùng đổi bộ lọc
+  useEffect(() => {
+    if (draftSignature === currentSignature) return;
+    const timer = setTimeout(() => router.push(buildUrl(), { scroll: false }), 350);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftSignature]);
 
   const submitSubscribe = async (email: string) => {
     const value = email.trim();
@@ -219,7 +250,20 @@ export function ListingsFilter({
   };
 
   return (
-    <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+    <div className="flex flex-col gap-3 lg:contents">
+      <button
+        type="button"
+        onClick={() => setMobileOpen((o) => !o)}
+        aria-expanded={mobileOpen}
+        className="lg:hidden flex w-full items-center justify-between rounded-xl border border-border bg-surface px-4 py-3 text-left shadow-sm"
+      >
+        <span className="flex items-center gap-2 font-serif text-base font-medium text-[#072707]">
+          <Filter size={16} /> {t("filterTitle")}
+          {hasFilters && <span className="size-2 rounded-full bg-[#072707]" aria-hidden />}
+        </span>
+        <ChevronDown size={18} className={`text-foreground-muted transition-transform ${mobileOpen ? "rotate-180" : ""}`} />
+      </button>
+    <div className={`${mobileOpen ? "flex" : "hidden"} lg:flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1 [scrollbar-width:thin]`}>
       <div className="bg-surface rounded-xl border border-border p-4 flex flex-col gap-4">
         <div className="flex justify-between items-center">
           <h2 className="font-serif text-xl font-medium text-[#072707] flex items-center gap-2">
@@ -452,9 +496,6 @@ export function ListingsFilter({
           </div>
         </div>
 
-        <Button className="w-full bg-[#072707] hover:bg-[#072707]/90" size="lg" onClick={applyFilters}>
-          {t("apply")}
-        </Button>
       </div>
 
       {/* Notification Card */}
@@ -494,6 +535,7 @@ export function ListingsFilter({
           </Button>
         )}
       </div>
+    </div>
     </div>
   );
 }

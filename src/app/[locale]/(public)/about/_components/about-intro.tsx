@@ -1,25 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { RevealSection } from "@/components/shared/reveal-section";
+import { PLATFORM_STATS } from "@/components/shared/platform-stats";
 import { cn } from "@/lib/utils";
 
 const MAIN_IMAGE = "/background/home/home1.jpg";
-const OVERLAY_IMAGE = "/background/home/home2.jpg";
+const OVERLAY_IMAGE = "/background/home-banner.webp";
 
 /** Section đầu tiên trang About: nội dung + collage ảnh + hàng thống kê phân tách bằng đường kẻ. */
 export function AboutIntro() {
   const t = useTranslations("public.about");
-
-  const stats = [
-    { value: "45+", label: t("statsAgency") },
-    { value: "10K+", label: t("statsDeals") },
-    { value: "50K+", label: t("statsCustomers") },
-    { value: "99.9%", label: t("statsUptime") },
-  ];
+  const th = useTranslations("public.home");
+  const points = [t("introPoint1"), t("introPoint2"), t("introPoint3")];
 
   return (
     <section className="container py-16 md:py-24">
@@ -27,25 +22,32 @@ export function AboutIntro() {
         {/* Nội dung */}
         <RevealSection>
           <div className="flex flex-col items-start gap-6">
-            <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-primary">
+            <span className="w-fit rounded-full bg-primary/8 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-primary">
               {t("introEyebrow")}
             </span>
-            <h2 className="font-serif text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+            <h2 className="font-serif text-3xl font-semibold leading-tight tracking-tighter text-balance md:text-5xl">
               {t("introTitle")}
             </h2>
-            <p className="max-w-[52ch] text-base leading-relaxed text-foreground-muted md:text-lg">
+            <p className="max-w-[56ch] text-base leading-relaxed text-foreground-muted md:text-lg">
               {t("introDesc")}
             </p>
-            <Link
-              href="/about"
+            <ul className="flex flex-col gap-3">
+              {points.map((point) => (
+                <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-foreground md:text-[15px]">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#ecosystem"
               className="group inline-flex items-center gap-2 border-b border-primary/40 pb-1 text-sm font-medium text-primary transition-colors hover:border-primary"
             >
               {t("introMore")}
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
+              <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
           </div>
         </RevealSection>
 
@@ -58,6 +60,8 @@ export function AboutIntro() {
               className="relative aspect-[4/5] overflow-hidden rounded-2xl md:aspect-[4/4.6]"
             >
               <div
+                role="img"
+                aria-label={t("introTitle")}
                 className="absolute inset-0 bg-cover bg-center"
                 style={{ backgroundImage: `url(${MAIN_IMAGE})` }}
               />
@@ -77,12 +81,12 @@ export function AboutIntro() {
         </RevealSection>
       </div>
 
-      {/* Hàng thống kê — phân tách bằng đường kẻ */}
+      {/* Hàng thống kê — phân tách bằng đường kẻ, dùng chung số liệu với trang chủ */}
       <RevealSection className="mt-20 md:mt-28">
         <div className="grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((item, i) => (
+          {PLATFORM_STATS.map((stat, i) => (
             <motion.div
-              key={item.label}
+              key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -95,10 +99,10 @@ export function AboutIntro() {
               )}
             >
               <span className="font-serif text-4xl font-semibold tabular-nums tracking-tight md:text-5xl">
-                {item.value}
+                {"valueKey" in stat ? th(stat.valueKey) : stat.value}
               </span>
               <span className="text-[11px] font-medium uppercase tracking-[0.15em] text-foreground-muted">
-                {item.label}
+                {th(stat.label)}
               </span>
             </motion.div>
           ))}

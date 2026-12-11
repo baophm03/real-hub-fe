@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, ChevronDown, LogOut, Search } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/lib/stores/auth-store";
 import { useUserStore } from "@/lib/stores/user-store";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { propertyCategories } from "@/constants/property-categories";
 import { getPortalEntry } from "@/config/portal-entry";
 import type { NavLink } from "./header-desktop-nav";
+import { PropertyMegaMenu } from "./property-mega-menu";
 
 export interface HeaderMobileMenuProps {
   open: boolean;
@@ -34,6 +34,7 @@ export function HeaderMobileMenu({
 }: HeaderMobileMenuProps) {
   const t = useTranslations("public");
   const [megaOpen, setMegaOpen] = useState(false);
+  const propertyTrigger = useRef<HTMLButtonElement>(null);
   const user = useUserStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const router = useRouter();
@@ -41,22 +42,39 @@ export function HeaderMobileMenu({
   const codes = user?.roles?.map((r) => r.code) ?? [];
   const portalEntry = getPortalEntry(codes);
 
+  useEffect(() => {
+    if (!open) setMegaOpen(false);
+  }, [open]);
+
   return (
     <div
+      id="public-mobile-menu"
       className={cn(
-        "overflow-hidden border-b border-black/10 bg-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden",
+        "absolute inset-x-0 top-full overflow-hidden border-b border-black/10 bg-white text-[#163321] transition-[max-height,opacity,visibility] duration-300 ease-out motion-reduce:transition-none lg:hidden",
         open
-          ? "max-h-[calc(100vh-4rem)] overflow-y-auto opacity-100 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.12)]"
-          : "max-h-0 border-b-0 opacity-0"
+          ? "max-h-[calc(100dvh-4rem)] overflow-y-auto opacity-100 shadow-lg"
+          : "invisible max-h-0 border-b-0 opacity-0"
       )}
     >
       <nav className="flex flex-col gap-1 px-6 py-4">
-        {/* Mobile Mega Menu — Accordion */}
-        <div className="flex flex-col">
+        <div
+          className="flex flex-col"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && megaOpen) {
+              event.preventDefault();
+              setMegaOpen(false);
+              propertyTrigger.current?.focus({ preventScroll: true });
+            }
+          }}
+        >
           <button
-            onClick={() => setMegaOpen(!megaOpen)}
+            ref={propertyTrigger}
+            type="button"
+            aria-expanded={megaOpen}
+            aria-controls={megaOpen ? "mobile-property-menu" : undefined}
+            onClick={() => setMegaOpen((expanded) => !expanded)}
             className={cn(
-              "flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition-colors",
+              "flex items-center justify-between gap-2 rounded-lg px-4 py-3 text-left text-sm font-medium transition-colors focus-visible:outline-2",
               megaOpen
                 ? "bg-[#092909]/5 text-[#092909]"
                 : "text-black/80 hover:bg-black/5 hover:text-[#092909]"
@@ -65,32 +83,13 @@ export function HeaderMobileMenu({
             {t("browseProperties")}
             <ChevronDown
               size={14}
-              className={cn("transition-transform duration-300", megaOpen && "rotate-180")}
+              aria-hidden="true"
+              className={cn("shrink-0 transition-transform duration-200 motion-reduce:transition-none", megaOpen && "rotate-180")}
             />
           </button>
           {megaOpen && (
-            <div className="flex flex-col gap-0.5 pb-2 pl-2">
-              {propertyCategories.map((cat) => (
-                <Link
-                  key={cat.labelKey}
-                  href={cat.href}
-                  onClick={onClose}
-                  className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm text-black/70 transition-colors hover:bg-black/5 hover:text-foreground"
-                >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted">
-                    <cat.icon size={16} className={cat.color} />
-                  </span>
-                  {t(cat.labelKey)}
-                </Link>
-              ))}
-              <Link
-                href="/listings"
-                onClick={onClose}
-                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-[#092909] transition-colors hover:bg-[#092909]/5"
-              >
-                {t("common.viewAll")}
-                <ArrowUpRight size={12} />
-              </Link>
+            <div id="mobile-property-menu" className="pt-3">
+              <PropertyMegaMenu onNavigate={onClose} />
             </div>
           )}
         </div>

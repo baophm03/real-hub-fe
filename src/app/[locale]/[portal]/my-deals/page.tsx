@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Handshake } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -11,6 +11,7 @@ import { usePagination } from "@/lib/hooks/use-pagination";
 import { useGetApiCustomersMeDeals } from "@/lib/api/endpoints/customers";
 import type { ApiEnvelope, MyDeal } from "@/lib/api/types/customer-portal";
 import { formatDateTime, formatPriceWithTransaction as formatPrice } from "@/utils";
+import { cn } from "@/lib/utils";
 
 const statusConfig: Record<string, { label: string; variant: "default" | "secondary" | "outline" | "destructive" }> = {
   OPEN: { label: "Đang mở", variant: "default" },
@@ -37,10 +38,25 @@ export default function MyDealsPage() {
   const items = useMemo(() => payload?.data ?? [], [payload]);
   const totalPages = Math.max(1, Math.ceil((payload?.meta?.total ?? 0) / pagination.pageSize));
 
+  // Mở từ thông báo: /my-deals#deal-<id> → cuộn tới và làm nổi bật giao dịch đó
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  useEffect(() => {
+    const id = window.location.hash.match(/^#deal-(.+)$/)?.[1];
+    if (!id || !items.some((d) => d.id === id)) return;
+    setHighlightedId(id);
+    document.getElementById(`deal-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const timer = window.setTimeout(() => setHighlightedId(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [items]);
+
   const renderDeal = (deal: MyDeal) => {
     const cfg = statusConfig[deal.status] ?? { label: deal.status, variant: "outline" as const };
     return (
-      <Card key={deal.id} className="p-5">
+      <Card
+        key={deal.id}
+        id={`deal-${deal.id}`}
+        className={cn("scroll-mt-24 p-5 transition-shadow duration-500", highlightedId === deal.id && "ring-2 ring-primary/50")}
+      >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">

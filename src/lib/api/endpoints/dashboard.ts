@@ -32,6 +32,585 @@ import { customInstance } from '../mutator/custom-instance';
 
 
 /**
+ * @summary Customer portal dashboard (own data only)
+ */
+export const getApiDashboardCustomer = (
+    
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<void>(
+      {url: `/api/dashboard/customer`, method: 'GET', signal
+    },
+      );
+    }
+  
+
+
+
+export const getGetApiDashboardCustomerInfiniteQueryKey = () => {
+    return [
+    'infinite', `/api/dashboard/customer`
+    ] as const;
+    }
+
+export const getGetApiDashboardCustomerQueryKey = () => {
+    return [
+    `/api/dashboard/customer`
+    ] as const;
+    }
+
+    
+export const getGetApiDashboardCustomerInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardCustomer>>>, TError = unknown>( options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiDashboardCustomerInfiniteQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiDashboardCustomer>>> = ({ signal }) => getApiDashboardCustomer(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiDashboardCustomerInfiniteQueryResult = NonNullable<Awaited<ReturnType<typeof getApiDashboardCustomer>>>
+export type GetApiDashboardCustomerInfiniteQueryError = unknown
+
+
+export function useGetApiDashboardCustomerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardCustomer>>>, TError = unknown>(
+  options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardCustomerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardCustomer>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardCustomerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardCustomer>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Customer portal dashboard (own data only)
+ */
+
+export function useGetApiDashboardCustomerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardCustomer>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiDashboardCustomerInfiniteQueryOptions(options)
+
+  const query = useInfiniteQuery(queryOptions, queryClient) as  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Customer portal dashboard (own data only)
+ */
+export const prefetchGetApiDashboardCustomerInfiniteQuery = async <TData = Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiDashboardCustomerInfiniteQueryOptions(options)
+
+  await queryClient.prefetchInfiniteQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+export const getGetApiDashboardCustomerQueryOptions = <TData = Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiDashboardCustomerQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiDashboardCustomer>>> = ({ signal }) => getApiDashboardCustomer(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiDashboardCustomerQueryResult = NonNullable<Awaited<ReturnType<typeof getApiDashboardCustomer>>>
+export type GetApiDashboardCustomerQueryError = unknown
+
+
+export function useGetApiDashboardCustomer<TData = Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardCustomer<TData = Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardCustomer>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardCustomer<TData = Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Customer portal dashboard (own data only)
+ */
+
+export function useGetApiDashboardCustomer<TData = Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiDashboardCustomerQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Customer portal dashboard (own data only)
+ */
+export const prefetchGetApiDashboardCustomerQuery = async <TData = Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardCustomer>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiDashboardCustomerQueryOptions(options)
+
+  await queryClient.prefetchQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+/**
+ * @summary Owner portal dashboard (own properties only)
+ */
+export const getApiDashboardOwner = (
+    
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<void>(
+      {url: `/api/dashboard/owner`, method: 'GET', signal
+    },
+      );
+    }
+  
+
+
+
+export const getGetApiDashboardOwnerInfiniteQueryKey = () => {
+    return [
+    'infinite', `/api/dashboard/owner`
+    ] as const;
+    }
+
+export const getGetApiDashboardOwnerQueryKey = () => {
+    return [
+    `/api/dashboard/owner`
+    ] as const;
+    }
+
+    
+export const getGetApiDashboardOwnerInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardOwner>>>, TError = unknown>( options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiDashboardOwnerInfiniteQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiDashboardOwner>>> = ({ signal }) => getApiDashboardOwner(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiDashboardOwnerInfiniteQueryResult = NonNullable<Awaited<ReturnType<typeof getApiDashboardOwner>>>
+export type GetApiDashboardOwnerInfiniteQueryError = unknown
+
+
+export function useGetApiDashboardOwnerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardOwner>>>, TError = unknown>(
+  options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardOwner>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardOwner>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardOwnerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardOwner>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardOwner>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardOwner>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardOwnerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardOwner>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Owner portal dashboard (own properties only)
+ */
+
+export function useGetApiDashboardOwnerInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardOwner>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiDashboardOwnerInfiniteQueryOptions(options)
+
+  const query = useInfiniteQuery(queryOptions, queryClient) as  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Owner portal dashboard (own properties only)
+ */
+export const prefetchGetApiDashboardOwnerInfiniteQuery = async <TData = Awaited<ReturnType<typeof getApiDashboardOwner>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiDashboardOwnerInfiniteQueryOptions(options)
+
+  await queryClient.prefetchInfiniteQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+export const getGetApiDashboardOwnerQueryOptions = <TData = Awaited<ReturnType<typeof getApiDashboardOwner>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiDashboardOwnerQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiDashboardOwner>>> = ({ signal }) => getApiDashboardOwner(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiDashboardOwnerQueryResult = NonNullable<Awaited<ReturnType<typeof getApiDashboardOwner>>>
+export type GetApiDashboardOwnerQueryError = unknown
+
+
+export function useGetApiDashboardOwner<TData = Awaited<ReturnType<typeof getApiDashboardOwner>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardOwner>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardOwner>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardOwner<TData = Awaited<ReturnType<typeof getApiDashboardOwner>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardOwner>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardOwner>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardOwner<TData = Awaited<ReturnType<typeof getApiDashboardOwner>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Owner portal dashboard (own properties only)
+ */
+
+export function useGetApiDashboardOwner<TData = Awaited<ReturnType<typeof getApiDashboardOwner>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiDashboardOwnerQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Owner portal dashboard (own properties only)
+ */
+export const prefetchGetApiDashboardOwnerQuery = async <TData = Awaited<ReturnType<typeof getApiDashboardOwner>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardOwner>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiDashboardOwnerQueryOptions(options)
+
+  await queryClient.prefetchQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+/**
+ * @summary Sales/CTV portal dashboard (own pipeline only)
+ */
+export const getApiDashboardSales = (
+    
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<void>(
+      {url: `/api/dashboard/sales`, method: 'GET', signal
+    },
+      );
+    }
+  
+
+
+
+export const getGetApiDashboardSalesInfiniteQueryKey = () => {
+    return [
+    'infinite', `/api/dashboard/sales`
+    ] as const;
+    }
+
+export const getGetApiDashboardSalesQueryKey = () => {
+    return [
+    `/api/dashboard/sales`
+    ] as const;
+    }
+
+    
+export const getGetApiDashboardSalesInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardSales>>>, TError = unknown>( options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiDashboardSalesInfiniteQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiDashboardSales>>> = ({ signal }) => getApiDashboardSales(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiDashboardSalesInfiniteQueryResult = NonNullable<Awaited<ReturnType<typeof getApiDashboardSales>>>
+export type GetApiDashboardSalesInfiniteQueryError = unknown
+
+
+export function useGetApiDashboardSalesInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardSales>>>, TError = unknown>(
+  options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardSales>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardSales>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardSalesInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardSales>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardSales>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardSales>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardSalesInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardSales>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Sales/CTV portal dashboard (own pipeline only)
+ */
+
+export function useGetApiDashboardSalesInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiDashboardSales>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiDashboardSalesInfiniteQueryOptions(options)
+
+  const query = useInfiniteQuery(queryOptions, queryClient) as  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Sales/CTV portal dashboard (own pipeline only)
+ */
+export const prefetchGetApiDashboardSalesInfiniteQuery = async <TData = Awaited<ReturnType<typeof getApiDashboardSales>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiDashboardSalesInfiniteQueryOptions(options)
+
+  await queryClient.prefetchInfiniteQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+export const getGetApiDashboardSalesQueryOptions = <TData = Awaited<ReturnType<typeof getApiDashboardSales>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiDashboardSalesQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiDashboardSales>>> = ({ signal }) => getApiDashboardSales(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiDashboardSalesQueryResult = NonNullable<Awaited<ReturnType<typeof getApiDashboardSales>>>
+export type GetApiDashboardSalesQueryError = unknown
+
+
+export function useGetApiDashboardSales<TData = Awaited<ReturnType<typeof getApiDashboardSales>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardSales>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardSales>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardSales<TData = Awaited<ReturnType<typeof getApiDashboardSales>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiDashboardSales>>,
+          TError,
+          Awaited<ReturnType<typeof getApiDashboardSales>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiDashboardSales<TData = Awaited<ReturnType<typeof getApiDashboardSales>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Sales/CTV portal dashboard (own pipeline only)
+ */
+
+export function useGetApiDashboardSales<TData = Awaited<ReturnType<typeof getApiDashboardSales>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiDashboardSalesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Sales/CTV portal dashboard (own pipeline only)
+ */
+export const prefetchGetApiDashboardSalesQuery = async <TData = Awaited<ReturnType<typeof getApiDashboardSales>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiDashboardSales>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiDashboardSalesQueryOptions(options)
+
+  await queryClient.prefetchQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+/**
  * @summary Get dashboard summary stats
  */
 export const getApiDashboardSummary = (
