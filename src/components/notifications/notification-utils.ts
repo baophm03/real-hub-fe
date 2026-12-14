@@ -102,6 +102,12 @@ export function toNotificationItem(item: unknown): NotificationItem | null {
   };
 }
 
+/** Đọc 1 thông báo từ envelope `{ data: {...} }` của BE. */
+export function extractNotification(value: unknown): NotificationItem | null {
+  const item = isRecord(value) && !("id" in value) && isRecord(value.data) ? value.data : value;
+  return toNotificationItem(item);
+}
+
 /** Đọc danh sách từ envelope `{ data: [...], meta }` của BE. */
 export function extractNotificationPage(value: unknown): { items: NotificationItem[]; total: number } {
   const list = isRecord(value) && Array.isArray(value.data) ? value.data : Array.isArray(value) ? value : [];

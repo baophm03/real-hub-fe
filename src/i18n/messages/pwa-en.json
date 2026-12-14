@@ -1,0 +1,21 @@
+{
+  "eyebrow": "RealHub app",
+  "title": "Install RealHub on your device",
+  "iosTitle": "Add RealHub to your Home Screen",
+  "description": "Reach listings, appointments and deals in one tap — no app store needed.",
+  "benefits": {
+    "fast": "Launch instantly from your home screen",
+    "notify": "Get notified in real time",
+    "fullscreen": "Full-screen, app-like experience"
+  },
+  "install": "Install app",
+  "later": "Not now",
+  "dismiss": "Close",
+  "iosSteps": {
+    "share": "Tap <b>Share</b> in the Safari toolbar",
+    "add": "Choose <b>Add to Home Screen</b>",
+    "confirm": "Tap <b>Add</b> to finish"
+  },
+  "gotIt": "Got it",
+  "iosToolbarHint": "The Share button is in the toolbar below"
+}

@@ -9,5 +9,23 @@
   "emptyHint": "Thông báo mới sẽ xuất hiện tại đây.",
   "viewAll": "Xem tất cả thông báo",
   "triggerLabel": "Thông báo",
-  "triggerLabelUnread": "Thông báo, {count} chưa đọc"
+  "triggerLabelUnread": "Thông báo, {count} chưa đọc",
+  "push": {
+    "title": "Thông báo đẩy",
+    "toggleLabel": "Bật thông báo đẩy trên thiết bị này",
+    "loading": "Đang kiểm tra trạng thái thông báo đẩy…",
+    "subscribed": "Đang bật trên thiết bị này. Bạn sẽ nhận thông báo kể cả khi đã đóng RealHub.",
+    "unsubscribed": "Bật để nhận thông báo ngay trên thiết bị này, kể cả khi đã đóng RealHub.",
+    "denied": "Trình duyệt đang chặn thông báo của RealHub. Hãy cho phép thông báo trong cài đặt trang web rồi tải lại trang.",
+    "unsupported": "Trình duyệt này không hỗ trợ thông báo đẩy.",
+    "iosInstall": "Trên iPhone/iPad, hãy thêm RealHub vào Màn hình chính (Chia sẻ → Thêm vào MH chính) và mở từ biểu tượng đó để bật thông báo đẩy.",
+    "unavailable": "Không tải được dịch vụ thông báo đẩy (có thể do trình chặn quảng cáo hoặc mạng).",
+    "enableError": "Không thể thay đổi cài đặt thông báo đẩy. Vui lòng thử lại.",
+    "promptMessage": "Bật thông báo để không bỏ lỡ lịch hẹn, giao dịch và nguồn khách mới trên RealHub.",
+    "promptAccept": "Bật thông báo",
+    "promptCancel": "Để sau",
+    "welcomeTitle": "RealHub",
+    "welcomeMessage": "Đã bật thông báo đẩy trên thiết bị này.",
+    "opening": "Đang mở thông báo…"
+  }
 }

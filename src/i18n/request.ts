@@ -49,6 +49,7 @@ const topNamespaces = [
   "nav",
   "notifications",
   "properties",
+  "pwa",
   "settings",
   "validation",
 ] as const;

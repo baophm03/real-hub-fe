@@ -1,5 +1,6 @@
 import { PublicHeader } from "@/components/layout/public/header";
 import { PublicFooter } from "@/components/layout/public/footer";
+import { InstallPrompt } from "@/components/pwa/install-prompt";
 import { Toaster } from "sonner";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -11,6 +12,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <Toaster richColors />
       </main>
       <PublicFooter />
+      <InstallPrompt />
     </div>
   );
 }

@@ -9,5 +9,23 @@
   "emptyHint": "New notifications will appear here.",
   "viewAll": "View all notifications",
   "triggerLabel": "Notifications",
-  "triggerLabelUnread": "Notifications, {count} unread"
+  "triggerLabelUnread": "Notifications, {count} unread",
+  "push": {
+    "title": "Push notifications",
+    "toggleLabel": "Enable push notifications on this device",
+    "loading": "Checking push notification status…",
+    "subscribed": "On for this device. You'll be notified even when RealHub is closed.",
+    "unsubscribed": "Turn on to get notified on this device, even when RealHub is closed.",
+    "denied": "Your browser is blocking RealHub notifications. Allow notifications in site settings, then reload the page.",
+    "unsupported": "This browser doesn't support push notifications.",
+    "iosInstall": "On iPhone/iPad, add RealHub to your Home Screen (Share → Add to Home Screen) and open it from there to enable push notifications.",
+    "unavailable": "Couldn't load the push notification service (it may be blocked by an ad blocker or the network).",
+    "enableError": "Couldn't change push notification settings. Please try again.",
+    "promptMessage": "Turn on notifications so you never miss appointments, deals and new leads on RealHub.",
+    "promptAccept": "Allow",
+    "promptCancel": "Later",
+    "welcomeTitle": "RealHub",
+    "welcomeMessage": "Push notifications are on for this device.",
+    "opening": "Opening notification…"
+  }
 }
