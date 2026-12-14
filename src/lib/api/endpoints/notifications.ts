@@ -42,6 +42,10 @@ import type {
 import { customInstance } from '../mutator/custom-instance';
 
 
+type AwaitedInput<T> = PromiseLike<T> | T;
+
+      type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+
 
 
 
@@ -424,6 +428,199 @@ export const prefetchGetApiUnreadNotificationCountQuery = async <TData = Awaited
   ): Promise<QueryClient> => {
 
   const queryOptions = getGetApiUnreadNotificationCountQueryOptions(options)
+
+  await queryClient.prefetchQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+/**
+ * @summary Get OneSignal push identity (external ID + identity verification JWT)
+ */
+export const getApiPushIdentity = (
+    
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<unknown>(
+      {url: `/api/notifications/push/identity`, method: 'GET', signal
+    },
+      );
+    }
+  
+
+
+
+export const getGetApiPushIdentityInfiniteQueryKey = () => {
+    return [
+    'infinite', `/api/notifications/push/identity`
+    ] as const;
+    }
+
+export const getGetApiPushIdentityQueryKey = () => {
+    return [
+    `/api/notifications/push/identity`
+    ] as const;
+    }
+
+    
+export const getGetApiPushIdentityInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getApiPushIdentity>>>, TError = unknown>( options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiPushIdentityInfiniteQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiPushIdentity>>> = ({ signal }) => getApiPushIdentity(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiPushIdentityInfiniteQueryResult = NonNullable<Awaited<ReturnType<typeof getApiPushIdentity>>>
+export type GetApiPushIdentityInfiniteQueryError = unknown
+
+
+export function useGetApiPushIdentityInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiPushIdentity>>>, TError = unknown>(
+  options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiPushIdentity>>,
+          TError,
+          Awaited<ReturnType<typeof getApiPushIdentity>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiPushIdentityInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiPushIdentity>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiPushIdentity>>,
+          TError,
+          Awaited<ReturnType<typeof getApiPushIdentity>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiPushIdentityInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiPushIdentity>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get OneSignal push identity (external ID + identity verification JWT)
+ */
+
+export function useGetApiPushIdentityInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiPushIdentity>>>, TError = unknown>(
+  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiPushIdentityInfiniteQueryOptions(options)
+
+  const query = useInfiniteQuery(queryOptions, queryClient) as  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Get OneSignal push identity (external ID + identity verification JWT)
+ */
+export const prefetchGetApiPushIdentityInfiniteQuery = async <TData = Awaited<ReturnType<typeof getApiPushIdentity>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiPushIdentityInfiniteQueryOptions(options)
+
+  await queryClient.prefetchInfiniteQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+export const getGetApiPushIdentityQueryOptions = <TData = Awaited<ReturnType<typeof getApiPushIdentity>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiPushIdentityQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiPushIdentity>>> = ({ signal }) => getApiPushIdentity(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn,   retry: 3, retryDelay: 1000,  ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiPushIdentityQueryResult = NonNullable<Awaited<ReturnType<typeof getApiPushIdentity>>>
+export type GetApiPushIdentityQueryError = unknown
+
+
+export function useGetApiPushIdentity<TData = Awaited<ReturnType<typeof getApiPushIdentity>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiPushIdentity>>,
+          TError,
+          Awaited<ReturnType<typeof getApiPushIdentity>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiPushIdentity<TData = Awaited<ReturnType<typeof getApiPushIdentity>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiPushIdentity>>,
+          TError,
+          Awaited<ReturnType<typeof getApiPushIdentity>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiPushIdentity<TData = Awaited<ReturnType<typeof getApiPushIdentity>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get OneSignal push identity (external ID + identity verification JWT)
+ */
+
+export function useGetApiPushIdentity<TData = Awaited<ReturnType<typeof getApiPushIdentity>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiPushIdentityQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Get OneSignal push identity (external ID + identity verification JWT)
+ */
+export const prefetchGetApiPushIdentityQuery = async <TData = Awaited<ReturnType<typeof getApiPushIdentity>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiPushIdentity>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiPushIdentityQueryOptions(options)
 
   await queryClient.prefetchQuery(queryOptions);
 
@@ -1707,4 +1904,196 @@ export const useDeleteApiNotificationTemplate = <TError = unknown,
 
       return useMutation(mutationOptions, queryClient);
     }
+    /**
+ * @summary Get one of my notifications
+ */
+export const getApiNotification = (
+    id: string,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<unknown>(
+      {url: `/api/notifications/${id}`, method: 'GET', signal
+    },
+      );
+    }
+  
+
+
+
+export const getGetApiNotificationInfiniteQueryKey = (id?: string,) => {
+    return [
+    'infinite', `/api/notifications/${id}`
+    ] as const;
+    }
+
+export const getGetApiNotificationQueryKey = (id?: string,) => {
+    return [
+    `/api/notifications/${id}`
+    ] as const;
+    }
+
     
+export const getGetApiNotificationInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getApiNotification>>>, TError = unknown>(id: string, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiNotificationInfiniteQueryKey(id);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiNotification>>> = ({ signal }) => getApiNotification(id, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(id),  retry: 3, retryDelay: 1000,  ...queryOptions} as UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiNotificationInfiniteQueryResult = NonNullable<Awaited<ReturnType<typeof getApiNotification>>>
+export type GetApiNotificationInfiniteQueryError = unknown
+
+
+export function useGetApiNotificationInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiNotification>>>, TError = unknown>(
+ id: string, options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiNotification>>,
+          TError,
+          Awaited<ReturnType<typeof getApiNotification>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiNotificationInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiNotification>>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiNotification>>,
+          TError,
+          Awaited<ReturnType<typeof getApiNotification>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiNotificationInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiNotification>>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get one of my notifications
+ */
+
+export function useGetApiNotificationInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getApiNotification>>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiNotificationInfiniteQueryOptions(id,options)
+
+  const query = useInfiniteQuery(queryOptions, queryClient) as  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Get one of my notifications
+ */
+export const prefetchGetApiNotificationInfiniteQuery = async <TData = Awaited<ReturnType<typeof getApiNotification>>, TError = unknown>(
+ queryClient: QueryClient, id: string, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiNotificationInfiniteQueryOptions(id,options)
+
+  await queryClient.prefetchInfiniteQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+
+export const getGetApiNotificationQueryOptions = <TData = Awaited<ReturnType<typeof getApiNotification>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiNotificationQueryKey(id);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiNotification>>> = ({ signal }) => getApiNotification(id, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(id),  retry: 3, retryDelay: 1000,  ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiNotificationQueryResult = NonNullable<Awaited<ReturnType<typeof getApiNotification>>>
+export type GetApiNotificationQueryError = unknown
+
+
+export function useGetApiNotification<TData = Awaited<ReturnType<typeof getApiNotification>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiNotification>>,
+          TError,
+          Awaited<ReturnType<typeof getApiNotification>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiNotification<TData = Awaited<ReturnType<typeof getApiNotification>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiNotification>>,
+          TError,
+          Awaited<ReturnType<typeof getApiNotification>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiNotification<TData = Awaited<ReturnType<typeof getApiNotification>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get one of my notifications
+ */
+
+export function useGetApiNotification<TData = Awaited<ReturnType<typeof getApiNotification>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiNotificationQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+/**
+ * @summary Get one of my notifications
+ */
+export const prefetchGetApiNotificationQuery = async <TData = Awaited<ReturnType<typeof getApiNotification>>, TError = unknown>(
+ queryClient: QueryClient, id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiNotification>>, TError, TData>>, }
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiNotificationQueryOptions(id,options)
+
+  await queryClient.prefetchQuery(queryOptions);
+
+  return queryClient;
+}
+
+
+

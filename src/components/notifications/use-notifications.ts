@@ -55,7 +55,7 @@ export function useRefreshNotifications() {
  * Mở 1 thông báo: đánh dấu đã đọc (cập nhật badge ngay) rồi chuyển tới đối tượng liên quan.
  * Trả về false nếu portal không có trang đích.
  */
-export function useOpenNotification(options: { fallbackToList?: boolean; portal?: string } = {}) {
+export function useOpenNotification(options: { fallbackToList?: boolean; portal?: string; replace?: boolean } = {}) {
   const router = useRouter();
   const currentPortal = usePortalSlug();
   // Ngoài portal (vd: header trang công khai) phải truyền portal theo role vì URL không chứa portal.
@@ -63,7 +63,7 @@ export function useOpenNotification(options: { fallbackToList?: boolean; portal?
   const queryClient = useQueryClient();
   const refresh = useRefreshNotifications();
   const { mutate: markAsRead } = usePatchApiMarkNotificationRead({ mutation: { onSettled: refresh } });
-  const { fallbackToList } = options;
+  const { fallbackToList, replace } = options;
 
   return useCallback(
     (notification: NotificationItem) => {
@@ -77,10 +77,13 @@ export function useOpenNotification(options: { fallbackToList?: boolean; portal?
         markAsRead({ id: notification.id });
       }
       const href = resolveNotificationHref(portal, notification) ?? (fallbackToList ? `/${portal}/notifications` : null);
-      if (href) router.push(href);
+      if (href) {
+        if (replace) router.replace(href);
+        else router.push(href);
+      }
       return href !== null;
     },
-    [fallbackToList, markAsRead, portal, queryClient, router],
+    [fallbackToList, markAsRead, portal, queryClient, replace, router],
   );
 }
 

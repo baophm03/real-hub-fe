@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { NotificationRowContent } from "@/components/notifications/notification-row";
+import { PushSubscriptionCard } from "@/components/push/push-subscription-card";
 import {
   accentTileClass,
   groupByDay,
@@ -96,6 +97,7 @@ export default function NotificationsPage() {
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
         {/* Feed */}
         <section className="flex min-w-0 flex-col gap-5 animate-fade-up-delay-1">
+          <PushSubscriptionCard className="lg:hidden" />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex rounded-full border border-border bg-surface p-1">
               {[
@@ -269,6 +271,8 @@ export default function NotificationsPage() {
               </Button>
             </div>
           </div>
+
+          <PushSubscriptionCard className="shadow-[0_1px_2px_rgba(26,26,26,0.03)]" />
 
           {categories.length > 1 && (
             <nav className={cn(cardClass, "flex flex-col gap-1 p-3")} aria-label="Lọc theo nhóm">
