@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>RealHub - Offline</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F1F2EC;color:#1A1A1A;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+    main{max-width:360px}
+    img{width:96px;height:96px;border-radius:22px}
+    h1{margin:20px 0 8px;font-size:1.25rem;color:#092909}
+    p{margin:0 0 24px;color:#5c5c58;line-height:1.5;font-size:.95rem}
+    button{border:0;border-radius:999px;padding:12px 28px;background:#092909;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icons/icon-192.png" alt="RealHub" width="96" height="96" />
+    <h1 id="title">Bạn đang ngoại tuyến</h1>
+    <p id="desc">Không thể kết nối tới RealHub. Vui lòng kiểm tra kết nối mạng và thử lại.</p>
+    <button id="retry" type="button">Thử lại</button>
+  </main>
+  <script>
+    if (!/^vi/i.test(navigator.language || "vi")) {
+      document.documentElement.lang = "en";
+      document.getElementById("title").textContent = "You are offline";
+      document.getElementById("desc").textContent = "Unable to reach RealHub. Please check your connection and try again.";
+      document.getElementById("retry").textContent = "Try again";
+    }
+    document.getElementById("retry").addEventListener("click", function () { location.reload(); });
+    window.addEventListener("online", function () { location.reload(); });
+  </script>
+</body>
+</html>

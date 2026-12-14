@@ -1,5 +1,5 @@
 import { Geist, Newsreader, Geist_Mono } from "next/font/google";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { QueryProvider } from "@/providers/query-provider";
 import config from "@/config";
@@ -24,6 +24,15 @@ export const metadata: Metadata = {
       }
     ],
   },
+  applicationName: "RealHub",
+  appleWebApp: {
+    capable: true,
+    title: "RealHub",
+    statusBarStyle: "default",
+  },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
   robots: {
     index: true,
     follow: true,
@@ -32,6 +41,13 @@ export const metadata: Metadata = {
       follow: true
     }
   }
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F0F0E" },
+  ],
 };
 
 const geist = Geist({

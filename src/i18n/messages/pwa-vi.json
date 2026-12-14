@@ -1,0 +1,21 @@
+{
+  "eyebrow": "Ứng dụng RealHub",
+  "title": "Cài RealHub lên thiết bị",
+  "iosTitle": "Thêm RealHub vào màn hình chính",
+  "description": "Truy cập bất động sản, lịch hẹn và giao dịch chỉ với một chạm — không cần tải từ kho ứng dụng.",
+  "benefits": {
+    "fast": "Mở nhanh ngay từ màn hình chính",
+    "notify": "Nhận thông báo tức thì",
+    "fullscreen": "Trải nghiệm toàn màn hình như ứng dụng"
+  },
+  "install": "Cài đặt ứng dụng",
+  "later": "Để sau",
+  "dismiss": "Đóng",
+  "iosSteps": {
+    "share": "Nhấn nút <b>Chia sẻ</b> trên thanh công cụ Safari",
+    "add": "Chọn <b>Thêm vào MH chính</b>",
+    "confirm": "Nhấn <b>Thêm</b> để hoàn tất"
+  },
+  "gotIt": "Đã hiểu",
+  "iosToolbarHint": "Nút Chia sẻ nằm ở thanh công cụ bên dưới"
+}
